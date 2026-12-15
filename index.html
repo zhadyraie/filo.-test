@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Философия: 16 тест (320 сұрақ)</title>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-muted: #f1f5f9;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-light: #eef2ff;
+      --primary-border: #c7d2fe;
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --emerald-light: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --rose: #ef4444;
+      --rose-dark: #dc2626;
+      --rose-light: #fef2f2;
+      --rose-border: #fecaca;
+      --amber: #f59e0b;
+      --amber-light: #fffbeb;
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.05);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #6366f1);
+      color: #fff;
+      font-weight: 800;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-text p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .header-progress {
+      flex: 1 1 220px;
+      max-width: 300px;
+    }
+
+    .header-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-muted);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #6366f1);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .progress-fill.emerald {
+      background: linear-gradient(90deg, var(--emerald), #34d399);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      user-select: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--bg-muted);
+      border-color: #cbd5e1;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-soft-indigo {
+      background: var(--primary-light);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .btn-soft-indigo:hover:not(:disabled) {
+      background: #e0e7ff;
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #fff;
+    }
+
+    .btn-emerald:hover:not(:disabled) {
+      background: var(--emerald-dark);
+    }
+
+    .btn-rose-outline {
+      background: var(--rose-light);
+      border-color: var(--rose-border);
+      color: var(--rose-dark);
+    }
+
+    .btn-rose-outline:hover:not(:disabled) {
+      background: #fee2e2;
+    }
+
+    .count-pill {
+      background: var(--rose);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    /* Main Container */
+    .main {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+      flex: 1;
+    }
+
+    /* Search & Filter bar on Home */
+    .toolbar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 280px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 9px 34px 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-page);
+      font-size: 14px;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.16s, background 0.16s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .toolbar-info {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* 4-column Responsive Test Grid */
+    .tests-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 1024px) {
+      .tests-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .tests-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .tests-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .test-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .test-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--primary-border);
+    }
+
+    .test-card.passed {
+      border-top: 3px solid var(--emerald);
+    }
+
+    .test-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .test-card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .test-card-range {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .status-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .status-new {
+      background: var(--bg-muted);
+      color: var(--text-muted);
+    }
+
+    .status-done {
+      background: var(--emerald-light);
+      color: var(--emerald-dark);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .status-progress {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .card-progress-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .test-card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Search list */
+    .search-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .search-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-card-meta {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .search-card-q {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .search-card-a {
+      background: var(--emerald-light);
+      color: var(--emerald-dark);
+      border: 1px solid var(--emerald-border);
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    /* Quiz & Flashcard Workspace */
+    .session-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .session-topbar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .session-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .session-heading {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .toggles-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .status-bar-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .status-bar-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .counter-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .score-pill {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .dots-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 12px;
+    }
+
+    .dot-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.14s;
+    }
+
+    .dot-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .dot-btn.correct {
+      background: var(--emerald-light);
+      border-color: var(--emerald);
+      color: var(--emerald-dark);
+    }
+
+    .dot-btn.wrong {
+      background: var(--rose-light);
+      border-color: var(--rose);
+      color: var(--rose-dark);
+    }
+
+    /* Quiz Question Card */
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .q-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .q-text {
+      font-size: 18.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 20px;
+      line-height: 1.45;
+    }
+
+    .options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text-main);
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: all 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-key {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--bg-muted);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.correct {
+      background: var(--emerald-light);
+      border-color: var(--emerald);
+      color: #065f46;
+      font-weight: 600;
+    }
+
+    .opt-btn.correct .opt-key {
+      background: var(--emerald);
+      color: #fff;
+    }
+
+    .opt-btn.wrong {
+      background: var(--rose-light);
+      border-color: var(--rose);
+      color: #991b1b;
+    }
+
+    .opt-btn.wrong .opt-key {
+      background: var(--rose);
+      color: #fff;
+    }
+
+    .opt-btn.faded {
+      opacity: 0.55;
+    }
+
+    .feedback-box {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .feedback-box.ok {
+      background: var(--emerald-light);
+      border: 1px solid var(--emerald-border);
+      color: #065f46;
+    }
+
+    .feedback-box.err {
+      background: var(--rose-light);
+      border: 1px solid var(--rose-border);
+      color: #991b1b;
+    }
+
+    .quiz-footer {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .kbd-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* 3D Flashcard */
+    .flashcard-perspective {
+      perspective: 1200px;
+      margin-bottom: 18px;
+    }
+
+    .flashcard-inner {
+      width: 100%;
+      min-height: 290px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .flashcard-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-side {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .flashcard-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(180deg, #ffffff 0%, var(--primary-light) 100%);
+      border-color: var(--primary-border);
+    }
+
+    .fc-tag {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--bg-muted);
+      color: var(--text-secondary);
+    }
+
+    .flashcard-back .fc-tag {
+      background: var(--emerald-light);
+      color: var(--emerald-dark);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .fc-body {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.45;
+      margin: auto 0;
+      max-width: 680px;
+    }
+
+    .fc-tip {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .fc-rate-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .fc-rate-row .btn {
+      padding: 11px 20px;
+      font-size: 14px;
+    }
+
+    /* Summary View */
+    .summary-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .score-ring {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      background: var(--primary-light);
+      border: 4px solid var(--primary);
+      color: var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+
+    .score-ring.good {
+      background: var(--emerald-light);
+      border-color: var(--emerald);
+      color: var(--emerald-dark);
+    }
+
+    .score-ring span:first-child {
+      font-size: 25px;
+      line-height: 1.1;
+    }
+
+    .score-ring span:last-child {
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 20px 0 24px;
+    }
+
+    .review-list {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .review-card {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+    }
+
+    .review-card.ok {
+      border-left: 4px solid var(--emerald);
+    }
+
+    .review-card.err {
+      border-left: 4px solid var(--rose);
+      background: #fffafa;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      max-width: 420px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .modal-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .modal-btns {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--text-main);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      display: none;
+      z-index: 60;
+    }
+
+    @media (max-width: 600px) {
+      .q-text, .fc-body {
+        font-size: 16.5px;
+      }
+      .quiz-card {
+        padding: 18px;
+      }
+      .kbd-hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand" onclick="goHome()">
+        <div class="brand-icon">Φ</div>
+        <div class="brand-text">
+          <h1>Философия: 16 тест (320 сұрақ)</h1>
+          <p>Интерактивті тест және 3D карточкалар тренажёрі</p>
+        </div>
+      </div>
+
+      <div class="header-progress">
+        <div class="header-progress-meta">
+          <span>Жалпы прогресс</span>
+          <span id="overall-progress-text">0 / 320 (0%)</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill emerald" id="overall-progress-bar" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn btn-rose-outline" onclick="startMistakes('quiz')">
+          Қатемен жұмыс / Работа над ошибками
+          <span class="count-pill" id="mistakes-badge">0</span>
+        </button>
+        <button class="btn" onclick="openResetModal()" title="Прогресті нөлдеу">
+          Сброс
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="main" id="app"></main>
+
+  <!-- Reset Confirmation Modal -->
+  <div class="modal-overlay" id="reset-modal">
+    <div class="modal-card">
+      <h3>Прогресті тазалау керек пе?</h3>
+      <p>Барлық 16 тест бойынша жиналған ұпайлар, жатталған сұрақтар және «Қатемен жұмыс» тізімі өшіріледі.</p>
+      <div class="modal-btns">
+        <button class="btn" onclick="closeResetModal()">Бас тарту</button>
+        <button class="btn btn-rose-outline" onclick="confirmReset()">Иә, тазалау</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // 1. ALL 320 PHILOSOPHY QUESTIONS IN KAZAKH (16 TESTS x 20 QUESTIONS)
+    // =========================================================================
+    const TESTS = [
+      // 1-тест (1–20)
+      [
+        { id: 1, q: "1. Дүниенің екі бастамасын мойындайтын ілім:", options: ["Дуализм", "Монизм", "Плюрализм", "Скептицизм"], answer: "Дуализм" },
+        { id: 2, q: "2. Әлемнің бірлігін жоққа шығаратын, көптеген бастамалардың барын мойындайтын ілім:", options: ["Плюрализм", "Дуализм", "Монизм", "Агностицизм"], answer: "Плюрализм" },
+        { id: 3, q: "3. Материяны объективті шындық, онтологиялық бастама ретінде мойындайтын көзқарас:", options: ["Материализм", "Идеализм", "Деизм", "Солипсизм"], answer: "Материализм" },
+        { id: 4, q: "4. Материяны болмыстың төменгі сатысы, рухани бастаманы бірінші орынға қоятын көзқарас:", options: ["Идеализм", "Материализм", "Натурфилософия", "Позитивизм"], answer: "Идеализм" },
+        { id: 5, q: "5. Философиялық дүниетанымға тән белгі:", options: ["Жүйелілік пен логикалық дәлелділік", "Тек діни сенімге сүйену", "Ертегілік-аңыздық бейнелер", "Тәжірибеден толық бас тарту"], answer: "Жүйелілік пен логикалық дәлелділік" },
+        { id: 6, q: "6. Дүниетанымның үш тарихи типі:", options: ["Мифология, дін, философия", "Этика, эстетика, логика", "Монизм, дуализм, плюрализм", "Эмпиризм, рационализм, догматизм"], answer: "Мифология, дін, философия" },
+        { id: 7, q: "7. Мифологиялық дүниетанымға тән белгі:", options: ["Образдылық, синкретизм, құдайлар мен батырлар туралы аңыздар", "Қатаң формальды логика", "Эксперименттік дәлелдеу", "Тек қасиетті мәтіндерге жүгіну"], answer: "Образдылық, синкретизм, құдайлар мен батырлар туралы аңыздар" },
+        { id: 8, q: "8. Діни дүниетанымға тән белгі:", options: ["Жаратушыға сенім, догматтар мен рәсімдер", "Тек ғылыми гипотезалар", "Құдайды толық жоққа шығару", "Тек табиғат құбылыстарын өлшеу"], answer: "Жаратушыға сенім, догматтар мен рәсімдер" },
+        { id: 9, q: "9. Философияның дүниетаным ретіндегі негізгі үш эволюциялық сатысы:", options: ["Космоцентризм, теоцентризм, антропоцентризм", "Антика, орта ғасыр, жаңа заман", "Сезім, пайым, ақыл", "Тезис, антитезис, синтез"], answer: "Космоцентризм, теоцентризм, антропоцентризм" },
+        { id: 10, q: "10. «Философия» сөзінің этимологиясы:", options: ["«Phileo» (сүю) және «sophia» (даналық) — даналыққа құштарлық", "«Logos» (сөз) және «bios» (өмір)", "«Techne» (өнер) және «nomos» (заң)", "«Psyche» (жан) және «pathos» (сезім)"], answer: "«Phileo» (сүю) және «sophia» (даналық) — даналыққа құштарлық" },
+        { id: 11, q: "11. Пифагор бойынша «философия»:", options: ["Даналыққа ұмтылу", "Мемлекетті басқару өнері", "Тек шешендік өнер", "Жұлдыз жорамал"], answer: "Даналыққа ұмтылу" },
+        { id: 12, q: "12. Сократ бойынша «философия»:", options: ["Өзін-өзі тануға және ізгілікке бастайтын рухани ізденіс", "Табиғатты тек физикалық өлшеу", "Байлық жинау жолы", "Соғыс стратегиясы"], answer: "Өзін-өзі тануға және ізгілікке бастайтын рухани ізденіс" },
+        { id: 13, q: "13. Аристотель бойынша философия:", options: ["Бар нәрсенің себептері мен бастауларын зерттейтін «бірінші ғылым»", "Тек тіл грамматикасы", "Тек көркем әдебиет", "Құқықтық кодекс"], answer: "Бар нәрсенің себептері мен бастауларын зерттейтін «бірінші ғылым»" },
+        { id: 14, q: "14. Сократ бойынша философияның міндеті:", options: ["Адамды өзін-өзі тануға жетелеу және ұғымдардың мәнін ашу", "Жаңа жерлерді ашу", "Машина құрастыру", "Сауда жүргізу"], answer: "Адамды өзін-өзі тануға жетелеу және ұғымдардың мәнін ашу" },
+        { id: 15, q: "15. Кант бойынша философия:", options: ["Адам ақылының мүмкіндіктері мен шекараларын айқындау", "Тек табиғат тарихын сипаттау", "Діни уағыз айту", "Тек статистика жинау"], answer: "Адам ақылының мүмкіндіктері мен шекараларын айқындау" },
+        { id: 16, q: "16. Гегель бойынша философия:", options: ["Өз дәуірін ойда бейнелеу және Абсолюттік рухтың өзін-өзі тануы", "Тек сезімдік тәжірибе", "Кездейсоқ пікірлер жиынтығы", "Тек қолөнер"], answer: "Өз дәуірін ойда бейнелеу және Абсолюттік рухтың өзін-өзі тануы" },
+        { id: 17, q: "17. Суды дүниенің алғашқы бастамасы ретінде қарастырған философ:", options: ["Фалес", "Анаксимен", "Гераклит", "Демокрит"], answer: "Фалес" },
+        { id: 18, q: "18. Ауаны тіршіліктің алғашқы бастамасы ретінде қарастырған философ:", options: ["Анаксимен", "Фалес", "Парменид", "Эмпедокл"], answer: "Анаксимен" },
+        { id: 19, q: "19. Философияға «болмыс» және «бейболмыс» ұғымдарын енгізген антика философы:", options: ["Парменид", "Протагор", "Эпикур", "Диоген"], answer: "Парменид" },
+        { id: 20, q: "20. Платон бойынша таным субстанциясы:", options: ["Идеялар (эйдостар) әлемі", "Атомдар жиынтығы", "Су мен от", "Тек тәжірибе"], answer: "Идеялар (эйдостар) әлемі" }
+      ],
+      // 2-тест (21–40)
+      [
+        { id: 21, q: "21. Аристотель бойынша болмыстың барлық күйі неден тұрады?", options: ["Материя мен форманың бірлігінен", "Тек бейболмыстан", "Тек сандардан", "Тек елестерден"], answer: "Материя мен форманың бірлігінен" },
+        { id: 22, q: "22. «Мен білемін ештеңе білмейтінімді», «Өзіңді өзің тани біл» тұжырымдарының авторы:", options: ["Сократ", "Платон", "Аристотель", "Гераклит"], answer: "Сократ" },
+        { id: 23, q: "23. Милет мектебінің өкілдері:", options: ["Фалес, Анаксимандр, Анаксимен", "Сократ, Платон, Аристотель", "Левкипп, Демокрит, Эпикур", "Бэкон, Локк, Юм"], answer: "Фалес, Анаксимандр, Анаксимен" },
+        { id: 24, q: "24. Атомистік мектептің өкілдері:", options: ["Левкипп пен Демокрит", "Фалес пен Анаксимен", "Гегель мен Фейербах", "Сартр мен Камю"], answer: "Левкипп пен Демокрит" },
+        { id: 25, q: "25. Лейбництің «бөлінбейтін қарапайым» рухани субстанциясы:", options: ["Монада", "Атом", "Феномен", "Симулякр"], answer: "Монада" },
+        { id: 26, q: "26. «Болмыс пен уақыт» еңбегінің авторы:", options: ["Мартин Хайдеггер", "Эдмунд Гуссерль", "Жан-Поль Сартр", "Фридрих Ницше"], answer: "Мартин Хайдеггер" },
+        { id: 27, q: "27. М. Хайдеггердің онтологиялық ілімінің негізгі категориясы:", options: ["Dasein («осында-болмыс»)", "Монада", "Апейрон", "Катарсис"], answer: "Dasein («осында-болмыс»)" },
+        { id: 28, q: "28. Әлемді толық танып білу мүмкіндігін жоққа шығаратын ілім:", options: ["Агностицизм", "Догматизм", "Рационализм", "Реализм"], answer: "Агностицизм" },
+        { id: 29, q: "29. Шынайы білімнің мүмкіндігіне күмәнданатын философиялық ілім:", options: ["Скептицизм", "Материализм", "Эмпиризм", "Утопизм"], answer: "Скептицизм" },
+        { id: 30, q: "30. Шынайы білімнің негізі ақыл деп санайтын философиялық бағыт:", options: ["Рационализм", "Сенсуализм", "Эмпиризм", "Иррационализм"], answer: "Рационализм" },
+        { id: 31, q: "31. Шынайы ақиқат білімнің қайнар көзі тәжірибе деп санайтын философиялық бағыт:", options: ["Эмпиризм", "Рационализм", "Априоризм", "Схоластика"], answer: "Эмпиризм" },
+        { id: 32, q: "32. Эмпиризм бағытының өкілдері:", options: ["Ф. Бэкон, Дж. Локк, Д. Юм", "Р. Декарт, Б. Спиноза, Г. Лейбниц", "И. Кант, И. Фихте, Ф. Шеллинг", "О. Конт, Г. Спенсер, Э. Мах"], answer: "Ф. Бэкон, Дж. Локк, Д. Юм" },
+        { id: 33, q: "33. Рационализм бағытының өкілдері:", options: ["Р. Декарт, Б. Спиноза, Г. Лейбниц", "Ф. Бэкон, Дж. Локк, Д. Юм", "А. Камю, Ж.-П. Сартр, К. Ясперс", "Ч. Пирс, У. Джеймс, Дж. Дьюи"], answer: "Р. Декарт, Б. Спиноза, Г. Лейбниц" },
+        { id: 34, q: "34. Ақиқат дегеніміз:", options: ["Білімнің болмысқа, шындыққа сәйкестігі", "Кездейсоқ қиял", "Жеке пайдалылық қана", "Дәлелсіз болжам"], answer: "Білімнің болмысқа, шындыққа сәйкестігі" },
+        { id: 35, q: "35. Априорлы білім дегеніміз:", options: ["Тәжірибеге дейінгі, ақыл-ойдың өзіне тән білім", "Тек сезімдік тәжірибеден алынған білім", "Тарихи хроника", "Күнделікті әдет"], answer: "Тәжірибеге дейінгі, ақыл-ойдың өзіне тән білім" },
+        { id: 36, q: "36. Апостериорлы білім дегеніміз:", options: ["Тәжірибе арқылы алынатын білім", "Туа біткен идеялар", "Мифологиялық аңыз", "Логикалық аксиома"], answer: "Тәжірибе арқылы алынатын білім" },
+        { id: 37, q: "37. Кант философиясындағы феномен мен ноумен дегеніміз:", options: ["Феномен — құбылыс; ноумен — «өзіндік зат»", "Екеуі де тек сезім мүшесі", "Феномен — табиғат, ноумен — өнер", "Екеуі де жалған елес"], answer: "Феномен — құбылыс; ноумен — «өзіндік зат»" },
+        { id: 38, q: "38. Білім теориясындағы «шексіз регрессия» ұғымымен байланысты мәселе:", options: ["Әр дәлелдің жаңа дәлел талап етуінен негіздеменің шексіз артқа шегерілуі", "Планеталардың қозғалысы", "Қоғамдық таптардың күресі", "Музыкалық гармония"], answer: "Әр дәлелдің жаңа дәлел талап етуінен негіздеменің шексіз артқа шегерілуі" },
+        { id: 39, q: "39. Эпистемологияның зерттеу нысаны:", options: ["Таным мен білімнің табиғаты, құрылымы және шындыққа қатысы", "Тек өсімдіктер әлемі", "Тек салық жүйесі", "Архитектуралық стильдер"], answer: "Таным мен білімнің табиғаты, құрылымы және шындыққа қатысы" },
+        { id: 40, q: "40. Арабтілді философияның энциклопедист, әмбебап тұлғасы:", options: ["Әл-Фараби", "Ф. Ницше", "Ж. Бодрийяр", "К. Поппер"], answer: "Әл-Фараби" }
+      ],
+      // 3-тест (41–60)
+      [
+        { id: 41, q: "41. Әл-Кинди бойынша ғалам:", options: ["Құдай тарапынан уақытта және кеңістікте жаратылған", "Мүлдем өзгермейтін статикалық кеңістік", "Тек кездейсоқ атомдар жиынтығы", "Жалған иллюзия"], answer: "Құдай тарапынан уақытта және кеңістікте жаратылған" },
+        { id: 42, q: "42. Әл-Кинди үшін «бірінші философия»:", options: ["Бірінші Ақиқат (Құдай) туралы ілім", "Тек геометриялық есептеулер", "Тек риторика", "Ауыл шаруашылығы"], answer: "Бірінші Ақиқат (Құдай) туралы ілім" },
+        { id: 43, q: "43. Әл-Кинди бойынша ақиқатқа жеткізетін екі болмыс (жол):", options: ["Пайғамбарлық аян және философиялық ақыл-ой", "Байлық пен атақ", "Ұйқы мен түс", "Күш пен қорқыныш"], answer: "Пайғамбарлық аян және философиялық ақыл-ой" },
+        { id: 44, q: "44. Әл-Газалидің әлем жаратылысы туралы көзқарасы:", options: ["Әлем Құдайдың еркімен жаратылған, оның заңдары Құдайдың қалауына бағынады", "Әлем Құдайсыз өзінен-өзі пайда болған", "Әлемде ешқандай себептілік жоқ", "Тек материя мәңгі"], answer: "Әлем Құдайдың еркімен жаратылған, оның заңдары Құдайдың қалауына бағынады" },
+        { id: 45, q: "45. Әл-Газали бойынша барлық нәрсенің себебі:", options: ["Алла (Жаратушының еркі мен құдіреті)", "Табиғи кездейсоқтық", "Адамның қиялы", "Механикалық инерция"], answer: "Алла (Жаратушының еркі мен құдіреті)" },
+        { id: 46, q: "46. Әл-Фараби бойынша болмыс иерархиясы неден басталады?", options: ["Бірінші Болмыстан (Жаратушыдан) төмен қарай", "Тек жансыз тастардан", "Тек мемлекет заңдарынан", "Тек өнер туындыларынан"], answer: "Бірінші Болмыстан (Жаратушыдан) төмен қарай" },
+        { id: 47, q: "47. Әл-Фараби бойынша ақиқатты тану және түсіну құралы:", options: ["Ақыл-ой мен ғылым", "Тек соқыр сенім", "Тек эмоция", "Тек дәстүр"], answer: "Ақыл-ой мен ғылым" },
+        { id: 48, q: "48. Әл-Фараби бойынша ізгі адам:", options: ["Білімді, парасатты, әділ және басқаларға игілік тілейтін тұлға", "Тек өзінің қамын ойлайтын адам", "Ешнәрсемен айналыспайтын адам", "Тек күшке сүйенетін адам"], answer: "Білімді, парасатты, әділ және басқаларға игілік тілейтін тұлға" },
+        { id: 49, q: "49. Әл-Фараби бойынша мемлекеттің мақсаты:", options: ["Азаматтарды нағыз бақытқа (қайырымдылық пен кемелдікке) жеткізу", "Тек салық жинау", "Көрші елдерді жаулау", "Әлеуметтік теңсіздікті күшейту"], answer: "Азаматтарды нағыз бақытқа (қайырымдылық пен кемелдікке) жеткізу" },
+        { id: 50, q: "50. «Адамның физикалық және рухани ізгі қасиеттерінің үйлесімділігі» тұжырымы:", options: ["Адамның жан-жақты (тәндік әрі рухани) үйлесімді дамуын білдіреді", "Тек дене жаттығуын білдіреді", "Тек байлықты білдіреді", "Тек сыртқы киімді білдіреді"], answer: "Адамның жан-жақты (тәндік әрі рухани) үйлесімді дамуын білдіреді" },
+        { id: 51, q: "51. Адамның қалыптасуы мен дамуында геннің, яғни тектіліктің маңыздылығын ұстанатын ілім:", options: ["Биологиялық детерминизм (нативизм)", "Тек тәрбие теориясы", "Утопия", "Солипсизм"], answer: "Биологиялық детерминизм (нативизм)" },
+        { id: 52, q: "52. Адамның қалыптасуы мен дамуында тәрбие мен білім маңыздылығын бірінші орынға қоятын ілім:", options: ["Педагогикалық-ағартушылық (әлеуметтік-мәдени қалыптасу) көзқарас", "Фатализм", "Нигилизм", "Агностицизм"], answer: "Педагогикалық-ағартушылық (әлеуметтік-мәдени қалыптасу) көзқарас" },
+        { id: 53, q: "53. Әлемнің түпнегізін іздеумен айналысқан антикалық философия бағыты:", options: ["Натурфилософия (архені іздеу)", "Экзистенциализм", "Позитивизм", "Прагматизм"], answer: "Натурфилософия (архені іздеу)" },
+        { id: 54, q: "54. Білім және оның табиғаты, пайда болуы мен шегі туралы ілім:", options: ["Гносеология (эпистемология)", "Онтология", "Аксиология", "Эстетика"], answer: "Гносеология (эпистемология)" },
+        { id: 55, q: "55. Мораль мен өнегелікті зерттеуге бағытталған философия бағыты:", options: ["Этика", "Эстетика", "Логика", "Онтология"], answer: "Этика" },
+        { id: 56, q: "56. Физикалық әлемнен тыс жатқан болмыстың, шындықтың іргелі мәселелерін зерттейтін бағыт:", options: ["Метафизика", "Физика", "Статистика", "Риторика"], answer: "Метафизика" },
+        { id: 57, q: "57. Болмыс және оның категориялары мен заңдылықтарын зерттейтін ілім:", options: ["Онтология", "Этика", "Эстетика", "Прагматика"], answer: "Онтология" },
+        { id: 58, q: "58. Сұлулық табиғатын, көркемдік қабылдауды және өнердегі үйлесімділік заңдылықтарын зерттейтін бағыт:", options: ["Эстетика", "Этика", "Логика", "Гносеология"], answer: "Эстетика" },
+        { id: 59, q: "59. Табиғатпен үйлесімді өмір сүруге, әмбебап ақыл-ой мен ізгілікті басшылыққа алуды дәріптейтін антикалық бағыт:", options: ["Стоицизм", "Гедонизм", "Кинизм", "Софистика"], answer: "Стоицизм" },
+        { id: 60, q: "60. Адам және оның табиғаты мен әлемдегі орнын зерттейтін философия бағыты:", options: ["Философиялық антропология", "Космология", "Гносеология", "Логика"], answer: "Философиялық антропология" }
+      ],
+      // 4-тест (61–80)
+      [
+        { id: 61, q: "61. Жалпы қоғамды, қоғамдық үрдістер мен әлеуметтік институттарды зерттейтін философия бағыты:", options: ["Әлеуметтік философия", "Эстетика", "Формальды логика", "Психология"], answer: "Әлеуметтік философия" },
+        { id: 62, q: "62. Даму және өзгерістер заңдылықтары мен өзара байланысын зерттейтін философия бағыты:", options: ["Диалектика", "Догматизм", "Метафизика (тар мағынада)", "Номинализм"], answer: "Диалектика" },
+        { id: 63, q: "63. Таным және оның табиғаты, қайнар көзі мен шегі туралы ілім:", options: ["Таным теориясы (гносеология)", "Онтология", "Аксиология", "Этика"], answer: "Таным теориясы (гносеология)" },
+        { id: 64, q: "64. Интеллектуалды танымдық іс-әрекет формалары, әдістері және заңдары туралы ғылым:", options: ["Логика", "Эстетика", "Этика", "Теология"], answer: "Логика" },
+        { id: 65, q: "65. Аристотель этикасының орталық категориясы:", options: ["«Алтын орта» (шектен шықпау, өлшем)", "«Абсолютті нигилизм»", "«Симулякр»", "«Ерік еркіндігінің жоқтығы»"], answer: "«Алтын орта» (шектен шықпау, өлшем)" },
+        { id: 66, q: "66. Мұсылман этикасындағы жақсы әрекеттің нәтижесі:", options: ["Рухани тазару, сауап және игілікке жету", "Басқаға зиян келтіру", "Тек материалдық пайда", "Әділетсіздік"], answer: "Рухани тазару, сауап және игілікке жету" },
+        { id: 67, q: "67. Катарсис — бұл:", options: ["Адам жанының жан толқынысы арқылы тазаруы мен рухани серпілуі", "Табиғи апат", "Экономикалық дағдарыс", "Логикалық қате"], answer: "Адам жанының жан толқынысы арқылы тазаруы мен рухани серпілуі" },
+        { id: 68, q: "68. Адамның моральдік құндылықтарын пайдалылық принципімен өлшейтін этика бағыты:", options: ["Утилитаризм", "Стоицизм", "Аскетизм", "Фатализм"], answer: "Утилитаризм" },
+        { id: 69, q: "69. Адамның қоғам және басқа адам алдындағы парызы туралы этикалық ілім:", options: ["Деонтология (парыз этикасы)", "Гедонизм", "Релятивизм", "Нигилизм"], answer: "Деонтология (парыз этикасы)" },
+        { id: 70, q: "70. Биология мен қоғамдық адами құндылықтардың тоғысуы негізінде моральдік мәселелерді шешетін ілім:", options: ["Биоэтика", "Космогония", "Нумизматика", "Картография"], answer: "Биоэтика" },
+        { id: 71, q: "71. «Адам өмірінің негізгі мақсаты ләззатқа қол жеткізу және азаптан аулақ болу» тұжырымы:", options: ["Гедонизм", "Стоицизм", "Аскетизм", "Фатализм"], answer: "Гедонизм" },
+        { id: 72, q: "72. Иммануил Канттың моральдық заңы:", options: ["Категориялық императив", "«Көзге — көз, тіске — тіс»", "«Мақсат құралды ақтайды»", "«Бәрі рұқсат»"], answer: "Категориялық императив" },
+        { id: 73, q: "73. Шәкәрім Құдайбердіұлы іліміндегі үш ақиқат (негізгі қасиет):", options: ["Ар-ұждан, әділет, махаббат", "Байлық, билік, мансап", "Тәкаппарлық, өшпенділік, еріншек", "Қорқыныш, үрей, ашу"], answer: "Ар-ұждан, әділет, махаббат" },
+        { id: 74, q: "74. Ш. Құдайбердіұлының білім жүйесіне ұсынған ғылымы:", options: ["«Үш анық» ілімі (жан мен тән, ар-ұждан мәселесі)", "Тек астрономия", "Тек металлургия", "Тек геология"], answer: "«Үш анық» ілімі (жан мен тән, ар-ұждан мәселесі)" },
+        { id: 75, q: "75. Абай бойынша «бес дұшпан»:", options: ["Өсек, өтірік, мақтаншақ, еріншек, бекер мал шашпақ", "Ақыл, қайрат, жүрек, ғылым, еңбек", "Талап, еңбек, терең ой, қанағат, рақым", "Әділет, мейірім, сабыр, шүкір, сенім"], answer: "Өсек, өтірік, мақтаншақ, еріншек, бекер мал шашпақ" },
+        { id: 76, q: "76. Абай бойынша «бес асыл іс»:", options: ["Талап, еңбек, терең ой, қанағат, рақым", "Өсек, өтірік, мақтаншақ, еріншек, ысырап", "Айла, зорлық, жалқаулық, күндестік, арамдық", "Тек ойын-сауық"], answer: "Талап, еңбек, терең ой, қанағат, рақым" },
+        { id: 77, q: "77. Шәкәрім бойынша адамның іргелі қасиеті:", options: ["Ұждан (ар-ұждан)", "Қатыгездік", "Енжарлық", "Өзімшілдік"], answer: "Ұждан (ар-ұждан)" },
+        { id: 78, q: "78. Кант этикасының орталық категориясы:", options: ["Парыз (және категориялық императив)", "Ләззат", "Табыс", "Кездейсоқтық"], answer: "Парыз (және категориялық императив)" },
+        { id: 79, q: "79. Әл-Киндидің жіктеген төрт түрлі ақыл-ой концепциясы:", options: ["Үнемі әрекеттегі, потенциалды, иеленген, көрінетін ақыл", "Тек сезім мен инстинкт", "Тек жады мен ұмыту", "Тек арман мен қиял"], answer: "Үнемі әрекеттегі, потенциалды, иеленген, көрінетін ақыл" },
+        { id: 80, q: "80. Адамның мәні ерікте, санасыздықта, экзистенция, интуицияда деп түсінетін бағыт:", options: ["Иррационализм / экзистенциализм", "Қатаң механицизм", "Вульгарлы материализм", "Схоластика"], answer: "Иррационализм / экзистенциализм" }
+      ],
+      // 5-тест (81–100)
+      [
+        { id: 81, q: "81. Шәкәрім бойынша жан құштарлығының сұранысы, оның даму негізі:", options: ["Таза ақыл мен ар-ұжданға сүйенген рухани талпыныс", "Тек тәндік құмарлық", "Тек сыртқы қысым", "Тек кездейсоқтық"], answer: "Таза ақыл мен ар-ұжданға сүйенген рухани талпыныс" },
+        { id: 82, q: "82. Утилитаризмнің негізінде жатқан идея:", options: ["Ең көп адамға ең көп игілік әкелетін әрекет моральдық тұрғыдан дұрыс", "Пайдасыз әрекет қана ізгі", "Қоғам мүддесін толық елемеу", "Тек өзін-өзі қинау"], answer: "Ең көп адамға ең көп игілік әкелетін әрекет моральдық тұрғыдан дұрыс" },
+        { id: 83, q: "83. Адамгершілік пен жауапкершілікті көрсететін қоғамдық сана формасы:", options: ["Мораль (адамгершілік санасы)", "Техникалық нұсқаулық", "Статистика", "Топография"], answer: "Мораль (адамгершілік санасы)" },
+        { id: 84, q: "84. Абай философиясының негізгі этикалық принципі:", options: ["Толық адам (ақыл, қайрат, жүрек үйлесімі мен адамгершілік)", "Күштінің әлсізге үстемдігі", "Тек мал жинау", "Салт-дәстүрден мүлдем безбендіру"], answer: "Толық адам (ақыл, қайрат, жүрек үйлесімі мен адамгершілік)" },
+        { id: 85, q: "85. Ы. Алтынсариннің ілімдері жататын философия бағыты:", options: ["Ағартушылық гуманизм", "Нигилизм", "Постмодернизм", "Солипсизм"], answer: "Ағартушылық гуманизм" },
+        { id: 86, q: "86. «Симулякр» тұжырымының авторы:", options: ["Жан Бодрийяр", "И. Кант", "Ф. Бэкон", "Аристотель"], answer: "Жан Бодрийяр" },
+        { id: 87, q: "87. Ж. Бодрийярдың тұжырымы:", options: ["Симулякр және гиперреальділік (түпнұсқасы жоқ көшірме)", "Атомдық теория", "Категориялық императив", "Диалектикалық материализм"], answer: "Симулякр және гиперреальділік (түпнұсқасы жоқ көшірме)" },
+        { id: 88, q: "88. «Абсурд» тұжырымының авторы:", options: ["Альбер Камю", "Г. Гегель", "О. Конт", "Т. Мор"], answer: "Альбер Камю" },
+        { id: 89, q: "89. Ж. Бодрийяр бойынша гиперреальділік дегеніміз:", options: ["Шындықты алмастыратын модельдер мен медиа-бейнелердің аса нақты көрінетін кеңістігі", "Табиғи тау жынысы", "Физикалық өлшем бірлігі", "Ежелгі қолжазба"], answer: "Шындықты алмастыратын модельдер мен медиа-бейнелердің аса нақты көрінетін кеңістігі" },
+        { id: 90, q: "90. А. Камю бойынша «абсурд» дегеніміз:", options: ["Адамның мағынаға ұмтылысы мен әлемнің беймәндігі арасындағы қайшылық", "Математикалық есеп", "Табиғат заңы", "Заңдық термин"], answer: "Адамның мағынаға ұмтылысы мен әлемнің беймәндігі арасындағы қайшылық" },
+        { id: 91, q: "91. А. Камюдің абсурдті суреттейтін миф түрі:", options: ["«Сизиф туралы миф»", "«Эдип патша»", "«Прометей»", "«Икар»"], answer: "«Сизиф туралы миф»" },
+        { id: 92, q: "92. «Ризома» тұжырымының авторлары:", options: ["Жиль Делёз және Феликс Гваттари", "Сократ және Платон", "Р. Декарт және Б. Спиноза", "Ш. Монтескье және Ж.-Ж. Руссо"], answer: "Жиль Делёз және Феликс Гваттари" },
+        { id: 93, q: "93. Ризома дегеніміз:", options: ["Орталығы мен қатаң иерархиясы жоқ, кез келген нүктеден тармақталатын желілік құрылым", "Тік пирамида", "Бір ғана түзу сызық", "Тұйық шеңбер"], answer: "Орталығы мен қатаң иерархиясы жоқ, кез келген нүктеден тармақталатын желілік құрылым" },
+        { id: 94, q: "94. Камю бойынша абсурдпен күресу жолы:", options: ["Бүлік (абсурдті мойындай отырып өмір сүру және күресу)", "Өзін-өзі өлтіру", "Діни фанатизмге кету", "Немқұрайлылық"], answer: "Бүлік (абсурдті мойындай отырып өмір сүру және күресу)" },
+        { id: 95, q: "95. Ризомаға тән белгі:", options: ["Көпбағыттылық, орталықсыздық, үзілу және қайта қосылу қабілеті", "Бір орталыққа қатаң бағыну", "Өзгермеушілік", "Сызықтық иерархия"], answer: "Көпбағыттылық, орталықсыздық, үзілу және қайта қосылу қабілеті" },
+        { id: 96, q: "96. «Деконструкция» тұжырымының авторы:", options: ["Жак Деррида", "З. Фрейд", "М. Кастельс", "С. Хантингтон"], answer: "Жак Деррида" },
+        { id: 97, q: "97. Деконструкция дегеніміз:", options: ["Мәтін мен ұғымдардың жасырын қайшылықтары мен иерархияларын ашып, қайта оқу тәсілі", "Ғимаратты бұзу", "Суретті бояу", "Кодты шифрлау"], answer: "Мәтін мен ұғымдардың жасырын қайшылықтары мен иерархияларын ашып, қайта оқу тәсілі" },
+        { id: 98, q: "98. Деконструкциядағы негізгі принцип:", options: ["Бинарлық оппозицияларды шайқалту және көпмағыналылықты ашу", "Тек бір ғана догманы бекіту", "Тәжірибені жоққа шығару", "Тек сандық талдау"], answer: "Бинарлық оппозицияларды шайқалту және көпмағыналылықты ашу" },
+        { id: 99, q: "99. Гегель бойынша сұлулық түсінігі:", options: ["Идеяның сезімдік бейнеде көрінуі", "Тек сыртқы әшекей", "Кездейсоқ түс", "Пайдасыз зат"], answer: "Идеяның сезімдік бейнеде көрінуі" },
+        { id: 100, q: "100. И. Кант бойынша «Асқақтық» типтері:", options: ["Математикалық асқақтық және динамикалық асқақтық", "Комедиялық және трагедиялық", "Геометриялық және алгебралық", "Тұрмыстық және әскери"], answer: "Математикалық асқақтық және динамикалық асқақтық" }
+      ],
+      // 6-тест (101–120)
+      [
+        { id: 101, q: "101. Қазақтың «үш бәйтерегі»:", options: ["І. Жансүгіров, Б. Майлин, С. Сейфуллин", "Абай, Шәкәрім, Ыбырай", "Әл-Фараби, Ясауи, Қашқари", "Төле би, Қазыбек би, Әйтеке би"], answer: "І. Жансүгіров, Б. Майлин, С. Сейфуллин" },
+        { id: 102, q: "102. Томас Гоббстың тұжырымы:", options: ["«Адам — адамға қасқыр» (табиғи күйде «бәрінің бәріне қарсы соғысы»)", "«Адам — ойлаушы қамыс»", "«Адам — саяси жануар»", "«Адам — табиғатынан ізгі»"], answer: "«Адам — адамға қасқыр» (табиғи күйде «бәрінің бәріне қарсы соғысы»)" },
+        { id: 103, q: "103. Жан-Жак Руссоның адамға қатысты тұжырымы:", options: ["Адам табиғатынан еркін және ізгі, ал теңсіздік қоғам дамуымен пайда болады", "Адам табиғатынан зұлым", "Адамда ерік жоқ", "Тек ақсүйектер ғана еркін"], answer: "Адам табиғатынан еркін және ізгі, ал теңсіздік қоғам дамуымен пайда болады" },
+        { id: 104, q: "104. Ш. Монтескьенің билік туралы тұжырымы:", options: ["Билікті заң шығарушы, атқарушы және сот билігіне бөлу", "Билікті бір адамның қолына шоғырландыру", "Биліктен толық бас тарту", "Тек діни билік"], answer: "Билікті заң шығарушы, атқарушы және сот билігіне бөлу" },
+        { id: 105, q: "105. Джон Стюарт Милл философиясының негізгі идеясы:", options: ["Жеке тұлғаның бостандығы, сөз еркіндігі және утилитаризм", "Монархияны абсолюттендіру", "Соғыс арқылы прогресс", "Ғылымды жоққа шығару"], answer: "Жеке тұлғаның бостандығы, сөз еркіндігі және утилитаризм" },
+        { id: 106, q: "106. Асан Қайғы ілімінің негізгі мәселесі:", options: ["Халықтың бейбіт, мамыражай өмірі мен «Жерұйықты» іздеу", "Теңіз саудасы", "Механизация", "Урбанизация"], answer: "Халықтың бейбіт, мамыражай өмірі мен «Жерұйықты» іздеу" },
+        { id: 107, q: "107. Ахмет Байтұрсынұлы қазақ мәдениетін дамытуға қосқан үлесі:", options: ["Қазақ әліпбиін реформалау (төте жазу), қазақ тіл білімі мен әдебиеттану негізін қалау", "Тек теміржол салу", "Гелиоцентризмді ашу", "Психоанализ жасау"], answer: "Қазақ әліпбиін реформалау (төте жазу), қазақ тіл білімі мен әдебиеттану негізін қалау" },
+        { id: 108, q: "108. Т. Гоббстың пікірі бойынша мемлекеттің құрылуына дейінгі қоғамның күйі:", options: ["Табиғи күй («бәрінің бәріне қарсы соғысы»)", "Мәңгілік бейбітшілік", "Толық теңдік", "Коммунизм"], answer: "Табиғи күй («бәрінің бәріне қарсы соғысы»)" },
+        { id: 109, q: "109. Т. Гоббс бойынша ең тиімді билік формасы:", options: ["Күшті орталықтандырылған мемлекеттік билік («Левиафан»)", "Анархия", "Биліктің болмауы", "Тек қала-мемлекеттер"], answer: "Күшті орталықтандырылған мемлекеттік билік («Левиафан»)" },
+        { id: 110, q: "110. Ж. Ж. Руссо бойынша қоғамдағы теңдіктің шарты:", options: ["Қоғамдық келісім және «жалпы ерікке» бағыну", "Жеке меншікті шексіз көбейту", "Аристократиялық артықшылық", "Цензура"], answer: "Қоғамдық келісім және «жалпы ерікке» бағыну" },
+        { id: 111, q: "111. Т. Гоббс пен Ж. Руссодағы қоғамдық келісім тұжырымын байланыстыратын ортақ ұғым:", options: ["Адамдардың өзара келісім арқылы мемлекет/билік құруы («қоғамдық келісім»)", "Монада", "Нирвана", "Гиперреальділік"], answer: "Адамдардың өзара келісім арқылы мемлекет/билік құруы («қоғамдық келісім»)" },
+        { id: 112, q: "112. Т. Мор бойынша идеалды қоғам түрі:", options: ["«Утопия» (жеке меншік жоқ, еңбек ортақ, теңдік сақталған қоғам)", "Феодалдық монархия", "Әскери диктатура", "Құл иеленушілік"], answer: "«Утопия» (жеке меншік жоқ, еңбек ортақ, теңдік сақталған қоғам)" },
+        { id: 113, q: "113. Ю. Хабермас теориясындағы негізгі ұғым:", options: ["Коммуникативтік іс-әрекет және қоғамдық кеңістік", "Табиғи сұрыпталу", "Атомдық салмақ", "Архетип"], answer: "Коммуникативтік іс-әрекет және қоғамдық кеңістік" },
+        { id: 114, q: "114. Ю. Хабермас бойынша қоғамдағы консенсусқа қол жеткізудің негізі:", options: ["Еркін, тең құқықты рационалды диалог және коммуникация", "Күш қолдану", "Үнсіздік", "Пропаганда"], answer: "Еркін, тең құқықты рационалды диалог және коммуникация" },
+        { id: 115, q: "115. С. Хантингтон бойынша қырғи-қабақ соғыстан кейінгі негізгі қайшылық:", options: ["Өркениеттер арасындағы мәдени және діни қайшылықтар", "Тек балық аулау квоталары", "Тек күнтізбе айырмашылығы", "Тек тілдік синонимдер"], answer: "Өркениеттер арасындағы мәдени және діни қайшылықтар" },
+        { id: 116, q: "116. С. Хантингтонның пікірінше Батыс үшін жаңа жаһандық қауіпке айналған өркениеттер:", options: ["Исламдық және конфуцийлік (син) өркениеттердің күшеюі", "Антарктида", "Көне мысыр", "Шумер"], answer: "Исламдық және конфуцийлік (син) өркениеттердің күшеюі" },
+        { id: 117, q: "117. Сократтың ақиқатты тану әдісі:", options: ["Майевтика («ақиқатты тудыруға» көмектесетін диалог және ирония)", "Зертханалық эксперимент", "Телескоп бақылауы", "Математикалық интеграл"], answer: "Майевтика («ақиқатты тудыруға» көмектесетін диалог және ирония)" },
+        { id: 118, q: "118. Теоцентристік көзқарас тән философия кезеңі:", options: ["Орта ғасыр философиясы", "Антика философиясы", "Постмодернизм", "Ағартушылық"], answer: "Орта ғасыр философиясы" },
+        { id: 119, q: "119. «Диуани Хикмет» еңбегінің авторы:", options: ["Қожа Ахмет Ясауи", "Махмұд Қашқари", "Жүсіп Баласағұн", "Әл-Фараби"], answer: "Қожа Ахмет Ясауи" },
+        { id: 120, q: "120. Қайта өрлеу дәуіріне тән дүниетаным:", options: ["Гуманизм және антропоцентризм", "Схоластикалық догматизм", "Технократия", "Абсурдизм"], answer: "Гуманизм және антропоцентризм" }
+      ],
+      // 7-тест (121–140)
+      [
+        { id: 121, q: "121. Құдай мен табиғаттың тепе-теңдігін көрсететін ілім:", options: ["Пантеизм", "Атеизм", "Солипсизм", "Нигилизм"], answer: "Пантеизм" },
+        { id: 122, q: "122. Саяси көзқараста утопиялық социализм ілімін қолдаған ойшыл:", options: ["Томас Мор (және Т. Кампанелла, А. Сен-Симон, Ш. Фурье)", "Н. Макиавелли", "Т. Гоббс", "Ф. Ницше"], answer: "Томас Мор (және Т. Кампанелла, А. Сен-Симон, Ш. Фурье)" },
+        { id: 123, q: "123. Әлемнің гелиоцентристік бейнесін ашқан қайта өрлеу дәуір философы/ғалымы:", options: ["Николай Коперник", "Птолемей", "Фалес", "Анаксимандр"], answer: "Николай Коперник" },
+        { id: 124, q: "124. Ф. Бэкон негізін қалаған бағыт:", options: ["Жаңа заман эмпиризмі (индуктивті әдіс)", "Экзистенциализм", "Схоластика", "Постструктурализм"], answer: "Жаңа заман эмпиризмі (индуктивті әдіс)" },
+        { id: 125, q: "125. Еуропалық рационализм дәстүрінің негізін қалаушы:", options: ["Рене Декарт", "Дж. Локк", "Д. Юм", "Дж. Беркли"], answer: "Рене Декарт" },
+        { id: 126, q: "126. Адам санасын «таза тақтаға» (бос кеңістікке) теңеген философ:", options: ["Джон Локк", "Г. Лейбниц", "Б. Спиноза", "И. Кант"], answer: "Джон Локк" },
+        { id: 127, q: "127. В. Лейбниц философиясының орталық идеясы:", options: ["Монадалар ілімі және алдын ала орнатылған үйлесім", "Тап күресі", "Абсурд", "Симулякр"], answer: "Монадалар ілімі және алдын ала орнатылған үйлесім" },
+        { id: 128, q: "128. Ф. Бэконның эмпирикалық зерттеу әдісі:", options: ["Индукция (жеке фактілерден жалпы заңдылыққа өту)", "Тек мистикалық аян", "Тек соқыр сенім", "Ойша қиялдау"], answer: "Индукция (жеке фактілерден жалпы заңдылыққа өту)" },
+        { id: 129, q: "129. Р. Декарттың рационалды зерттеу әдісі:", options: ["Дедукция және әдістемелік күмән", "Тек тәжірибелік өлшеу", "Тек аңыз айту", "Тек дәстүрге бағыну"], answer: "Дедукция және әдістемелік күмән" },
+        { id: 130, q: "130. Таным процесінің негізі ретінде ақыл-ойды қарастыратын XVII–XVIII ғасырлардағы ілім:", options: ["Рационализм", "Сенсуализм", "Скептицизм", "Позитивизм"], answer: "Рационализм" },
+        { id: 131, q: "131. И. Кант бойынша априорлы форма:", options: ["Кеңістік пен уақыт (және пайым категориялары)", "Тек түс пен иіс", "Тек ауа райы", "Тек ақша"], answer: "Кеңістік пен уақыт (және пайым категориялары)" },
+        { id: 132, q: "132. И. Кант философиясындағы моральдық заңдарды көрсететін ұғым:", options: ["Категориялық императив", "Табиғи сұрыпталу", "Тауар фетишизмі", "Ризома"], answer: "Категориялық императив" },
+        { id: 133, q: "133. «Адам бол» принципінің авторы:", options: ["Абай Құнанбайұлы", "Ф. Ницше", "Ж.-П. Сартр", "Р. Декарт"], answer: "Абай Құнанбайұлы" },
+        { id: 134, q: "134. А. Шопенгауэр бойынша уайым мен ауруды әкелетін ерік түрі:", options: ["Соқыр, қанағаттанбайтын өмір еркі", "Саналы этикалық таңдау", "Ғылыми зерттеу", "Ән айту"], answer: "Соқыр, қанағаттанбайтын өмір еркі" },
+        { id: 135, q: "135. Ф. Ницшенің Құдай туралы пікірі:", options: ["«Құдай өлді» (дәстүрлі діни құндылықтардың құлдырауы)", "Құдай тек математик", "Құдай табиғатпен бір", "Құдай тек тарихта"], answer: "«Құдай өлді» (дәстүрлі діни құндылықтардың құлдырауы)" },
+        { id: 136, q: "136. Ф. Ницшенің мәдениет тұжырымы:", options: ["Аполлондық және дионисийлік бастаулардың қатынасы", "Тек технократия", "Тек ағартушылық прогресс", "Тек бюрократия"], answer: "Аполлондық және дионисийлік бастаулардың қатынасы" },
+        { id: 137, q: "137. Прагматизм бағытының негізін қалаушы:", options: ["Чарльз Сандерс Пирс (және У. Джеймс, Дж. Дьюи)", "И. Кант", "Г. Гегель", "Э. Гуссерль"], answer: "Чарльз Сандерс Пирс (және У. Джеймс, Дж. Дьюи)" },
+        { id: 138, q: "138. Ғылымның рөлін абсолюттендіретін философиялық-дүниетанымдық бағыт:", options: ["Сциентизм", "Антисциентизм", "Романтизм", "Мистицизм"], answer: "Сциентизм" },
+        { id: 139, q: "139. Философияда инструментализм әдісін қолданған прагматизм өкілі:", options: ["Джон Дьюи", "Платон", "Аристотель", "Б. Спиноза"], answer: "Джон Дьюи" },
+        { id: 140, q: "140. «Экзистенциализм — ол гуманизм» деп санаған ойшыл:", options: ["Жан-Поль Сартр", "А. Шопенгауэр", "О. Конт", "Т. Гоббс"], answer: "Жан-Поль Сартр" }
+      ],
+      // 8-тест (141–160)
+      [
+        { id: 141, q: "141. А. Камю бойынша адамды абсурдтық жағдайдан шығаратын жол:", options: ["Абсурдті мойындай отырып, өмірге құштарлықпен күресу және бүлік ету", "Өз-өзіне қол салу", "Жалған үмітпен өмір сүру", "Әлемнен қашу"], answer: "Абсурдті мойындай отырып, өмірге құштарлықпен күресу және бүлік ету" },
+        { id: 142, q: "142. Болмыс туралы ілім:", options: ["Онтология", "Гносеология", "Этика", "Эстетика"], answer: "Онтология" },
+        { id: 143, q: "143. «Субстанция» сөзі латын тілінен аударғанда:", options: ["Негіз, астында жатқан мәні", "Қозғалыс", "Кеңістік", "Уақыт"], answer: "Негіз, астында жатқан мәні" },
+        { id: 144, q: "144. Бір ғана субстанцияның өмір сүретінін мойындайтын бағыт:", options: ["Монизм", "Дуализм", "Плюрализм", "Релятивизм"], answer: "Монизм" },
+        { id: 145, q: "145. Сезімнен, қабылдаудан, елестен тұратын таным түрі:", options: ["Сезімдік таным", "Рационалды таным", "Интуициялық емес дедукция", "Теориялық модельдеу"], answer: "Сезімдік таным" },
+        { id: 146, q: "146. Рационалды таным формалары:", options: ["Ұғым, пайым, ой қорытындысы", "Түйсік, қабылдау, елес", "Үрей, қуаныш, реніш", "Түс көру"], answer: "Ұғым, пайым, ой қорытындысы" },
+        { id: 147, q: "147. Қоршаған ортаны танып білу мүмкіндігін жоққа шығаратын бағыт:", options: ["Агностицизм", "Реализм", "Рационализм", "Эмпиризм"], answer: "Агностицизм" },
+        { id: 148, q: "148. Танымның негізі ретінде тәжірибені алатын бағыт:", options: ["Эмпиризм", "Априоризм", "Догматизм", "Солипсизм"], answer: "Эмпиризм" },
+        { id: 149, q: "149. Эстетика — бұл:", options: ["Сұлулық, көркемдік құндылықтар және өнер туралы философиялық ілім", "Мемлекеттік бюджет туралы ғылым", "Тек логикалық есеп", "Механика заңы"], answer: "Сұлулық, көркемдік құндылықтар және өнер туралы философиялық ілім" },
+        { id: 150, q: "150. Агностицизм — бұл:", options: ["Әлемді, шындықты толық танып білуге болмайды дейтін көзқарас", "Бәрін оңай тануға болады дейтін ілім", "Тек математиканы мойындау", "Қоғамды жоққа шығару"], answer: "Әлемді, шындықты толық танып білуге болмайды дейтін көзқарас" },
+        { id: 151, q: "151. Өмір философиясы ағымында кеңінен қолданылатын ұғымдар:", options: ["Өмір, интуиция, ерік, тұтастық, «өмірлік қуат»", "Атом, молекула, электрон", "Тап, пролетариат, базис", "Формула, аксиома, теорема"], answer: "Өмір, интуиция, ерік, тұтастық, «өмірлік қуат»" },
+        { id: 152, q: "152. Психоанализ философиясында қолданылатын ұғымдар:", options: ["Бейсаналық, «Ол», «Мен», «Жоғарғы Мен», сублимация", "Монада, апейрон", "Схоластика, универсалия", "Паноптикум"], answer: "Бейсаналық, «Ол», «Мен», «Жоғарғы Мен», сублимация" },
+        { id: 153, q: "153. Экзистенциализм философиясында кеңінен қолданылатын ұғымдар:", options: ["Экзистенция, еркіндік, жауапкершілік, жалғыздық, абсурд, шекаралық жағдай", "Тек тауар мен құн", "Тек геометриялық фигура", "Тек рефлекс"], answer: "Экзистенция, еркіндік, жауапкершілік, жалғыздық, абсурд, шекаралық жағдай" },
+        { id: 154, q: "154. Прагматизм философиясында қолданылатын ұғымдар:", options: ["Практикалық нәтиже, пайдалылық, табыс, іс-әрекет", "Тек мәңгілік идея", "Тек діни догма", "Тек таза абстракция"], answer: "Практикалық нәтиже, пайдалылық, табыс, іс-әрекет" },
+        { id: 155, q: "155. Кант бойынша барлық білімнің бастамасы:", options: ["Тәжірибеден басталады (сезімдік тәжірибе + априорлы формалар)", "Тек қана туа біткен діни аян", "Тек кездейсоқ түс", "Тек сөздік жаттау"], answer: "Тәжірибеден басталады (сезімдік тәжірибе + априорлы формалар)" },
+        { id: 156, q: "156. Кант бойынша категориялық императив дегеніміз:", options: ["Шартсыз, жалпыға бірдей міндетті моральдық заң", "Уақытша пайдалы ереже", "Тек заңгерлерге арналған нұсқау", "Қаржылық кеңес"], answer: "Шартсыз, жалпыға бірдей міндетті моральдық заң" },
+        { id: 157, q: "157. Канттың «Практикалық ақыл-ойға сын» еңбегінің басты тақырыбы:", options: ["Мораль, еркіндік, парыз және адамның адамгершілік болмысы", "Жұлдыздардың қозғалысы", "Ауыл шаруашылығы", "Сәулет өнері"], answer: "Мораль, еркіндік, парыз және адамның адамгершілік болмысы" },
+        { id: 158, q: "158. Скептицизм — бұл:", options: ["Кез келген пікір мен білімнің шындығына күмәнмен қарау, пайымдауды тежеу", "Соқыр сенім", "Қарулы күрес", "Тек өнермен айналысу"], answer: "Кез келген пікір мен білімнің шындығына күмәнмен қарау, пайымдауды тежеу" },
+        { id: 159, q: "159. Материализм — бұл:", options: ["Материяны бастапқы және объективті шындық деп танитын философиялық бағыт", "Рухты материядан толық бөлек әрі бастапқы санау", "Тек діни ілім", "Тек эстетикалық бағыт"], answer: "Материяны бастапқы және объективті шындық деп танитын философиялық бағыт" },
+        { id: 160, q: "160. Позитивизм бойынша позитивті ғылымдар неге сүйенеді?", options: ["Тәжірибелік фактілер мен ғылыми бақылауға", "Тек мифке", "Тек болжамға", "Тек діни догмаға"], answer: "Тәжірибелік фактілер мен ғылыми бақылауға" }
+      ],
+      // 9-тест (161–180)
+      [
+        { id: 161, q: "161. О. Шпенглердің өркениетке берген анықтамасы:", options: ["Мәдениеттің дамуының соңғы, қартаю және механикалық-техникалық сатысы", "Мәдениеттің ең алғашқы бастауы", "Тек экономикалық өсім", "Тек қала салу"], answer: "Мәдениеттің дамуының соңғы, қартаю және механикалық-техникалық сатысы" },
+        { id: 162, q: "162. Ф. Ницше философиялық жүйесінің лейтмотиві:", options: ["Билік еркі, өмір құндылықтарын қайта бағалау және асқақ адам", "Тек формальды логика", "Тек статистика", "Монастырлық оқшаулану"], answer: "Билік еркі, өмір құндылықтарын қайта бағалау және асқақ адам" },
+        { id: 163, q: "163. Позитивизмнің негізін қалаған ғалым:", options: ["Огюст Конт", "Р. Декарт", "И. Кант", "Ф. Ницше"], answer: "Огюст Конт" },
+        { id: 164, q: "164. «Асқақ адам» тұжырымының авторы:", options: ["Фридрих Ницше", "Э. Гуссерль", "М. Хайдеггер", "А. Камю"], answer: "Фридрих Ницше" },
+        { id: 165, q: "165. Идеализм — бұл:", options: ["Идеяны, сананы, рухты бастапқы деп санайтын философиялық бағыт", "Тек материяны тану", "Ғылымды жоққа шығару", "Тек тұрмыстық іс"], answer: "Идеяны, сананы, рухты бастапқы деп санайтын философиялық бағыт" },
+        { id: 166, q: "166. Дүниетаным дегеніміз:", options: ["Адамның қоршаған әлемге, өзіне және өзінің әлемдегі орнына көзқарастары жүйесі", "Тек географиялық карта", "Компьютерлік бағдарлама", "Күнделікті күн тәртібі"], answer: "Адамның қоршаған әлемге, өзіне және өзінің әлемдегі орнына көзқарастары жүйесі" },
+        { id: 167, q: "167. Волюнтаризм өкілін көрсетіңіз:", options: ["Артур Шопенгауэр (немесе Ф. Ницше)", "Ф. Бэкон", "О. Конт", "Дж. Локк"], answer: "Артур Шопенгауэр (немесе Ф. Ницше)" },
+        { id: 168, q: "168. «Құдай өлді» тұжырымының авторы:", options: ["Фридрих Ницше", "Ж.-Ж. Руссо", "Т. Мор", "К. Поппер"], answer: "Фридрих Ницше" },
+        { id: 169, q: "169. Иррационализмнің өкілдері:", options: ["А. Шопенгауэр, Ф. Ницше, А. Бергсон", "Р. Декарт, Б. Спиноза", "Ф. Бэкон, Дж. Локк", "О. Конт, Г. Спенсер"], answer: "А. Шопенгауэр, Ф. Ницше, А. Бергсон" },
+        { id: 170, q: "170. «Білім — ол күш» деген тұжырымның авторы:", options: ["Фрэнсис Бэкон", "Сократ", "Аристотель", "Ж. Бодрийяр"], answer: "Фрэнсис Бэкон" },
+        { id: 171, q: "171. Ғылымға «Абсолютті рух» терминін енгізген ғалым:", options: ["Георг Вильгельм Фридрих Гегель", "Ч. Дарвин", "З. Фрейд", "К. Юнг"], answer: "Георг Вильгельм Фридрих Гегель" },
+        { id: 172, q: "172. «Философия ғылым емес, ол өнер» деген тұжырымға жақын көзқарас:", options: ["Философияны көркемдік-шығармашылық, рухани тәжірибемен байланыстыру", "Тек арифметикалық есеп", "Тек механика", "Тек заңтану"], answer: "Философияны көркемдік-шығармашылық, рухани тәжірибемен байланыстыру" },
+        { id: 173, q: "173. К. Поппердің танымға енгізген принципі:", options: ["Фальсификациялану принципі", "Верификация", "Монада", "Нирвана"], answer: "Фальсификациялану принципі" },
+        { id: 174, q: "174. Өнегеліліктің алтын ережесі:", options: ["«Өзіңе қаламайтынды өзгеге жасама»", "«Күшті болсаң, бәрін тартып ал»", "«Айтпа, тыңдама»", "«Тек өзіңді ойла»"], answer: "«Өзіңе қаламайтынды өзгеге жасама»" },
+        { id: 175, q: "175. «Бір өлшемді қоғам» және «бір өлшемді адам» ұғымдарын енгізген философ:", options: ["Герберт Маркузе", "Әл-Фараби", "Фалес", "Т. Гоббс"], answer: "Герберт Маркузе" },
+        { id: 176, q: "176. Оқиғалардың жоғары ерікпен, жазмышпен, тағдырмен алдын ала анықталатындығы туралы концепция:", options: ["Фатализм", "Волюнтаризм", "Агностицизм", "Прагматизм"], answer: "Фатализм" },
+        { id: 177, q: "177. Ж. Деррида ұсынған постструктурализм заманының сыни философиялық ұстанымы:", options: ["Деконструкция", "Позитивизм", "Схоластика", "Атомизм"], answer: "Деконструкция" },
+        { id: 178, q: "178. Іс жүзінде пайдалы нәтижелер беретін нәрсені ғана мойындайтын философиялық ағым:", options: ["Прагматизм", "Натурфилософия", "Пантеизм", "Солипсизм"], answer: "Прагматизм" },
+        { id: 179, q: "179. ХХ ғасырда ғылымның рөлін абсолюттендірген бағыт:", options: ["Неопозитивизм / сциентизм", "Экзистенциализм", "Романтизм", "Мистицизм"], answer: "Неопозитивизм / сциентизм" },
+        { id: 180, q: "180. Адамзат баласын сұлулыққа, мәдениеттілікке образдар арқылы баулу:", options: ["Эстетикалық тәрбие мен өнердің қызметі", "Тек бухгалтерия", "Тек металлургия", "Тек геодезия"], answer: "Эстетикалық тәрбие мен өнердің қызметі" }
+      ],
+      // 10-тест (181–200)
+      [
+        { id: 181, q: "181. Этиканың негізгі категориялары:", options: ["Жақсылық пен жамандық, парыз, ар-ұждан, әділеттілік, бақыт", "Үшбұрыш, квадрат, шеңбер", "Масса, жылдамдық, үдеу", "Мемлекеттік ту, елтаңба"], answer: "Жақсылық пен жамандық, парыз, ар-ұждан, әділеттілік, бақыт" },
+        { id: 182, q: "182. Жалғыздық, еркіндік, жауапкершілік, шекаралық жағдай ұғымдары қай бағытқа тән?", options: ["Экзистенциализмге", "Позитивизмге", "Схоластикаға", "Атомизмге"], answer: "Экзистенциализмге" },
+        { id: 183, q: "183. «Категориялық императив» дегеніміз не?", options: ["И. Канттың шартсыз, абсолютті моральдық заңы", "Географиялық координата", "Химиялық формула", "Музыкалық нота"], answer: "И. Канттың шартсыз, абсолютті моральдық заңы" },
+        { id: 184, q: "184. Сопылық бағытты жан-жақты дамытқан ғұлама:", options: ["Қожа Ахмет Ясауи", "Р. Декарт", "О. Конт", "Ф. Ницше"], answer: "Қожа Ахмет Ясауи" },
+        { id: 185, q: "185. Платон философиясындағы басты мәселе:", options: ["Мәңгілік «идеялар» әлемі мен өткінші сезімдік заттар әлемінің арақатынасы", "Тек бу машиналары", "Тек сауда келісімдері", "Тек генетика"], answer: "Мәңгілік «идеялар» әлемі мен өткінші сезімдік заттар әлемінің арақатынасы" },
+        { id: 186, q: "186. Гедонизм адам өмірінің мәні деп нені ұстанды?", options: ["Рахат пен ләззатқа жетуді және азаптан қашуды", "Азап шегуді", "Аскетизмді", "Соғысты"], answer: "Рахат пен ләззатқа жетуді және азаптан қашуды" },
+        { id: 187, q: "187. Ф. Ницшенің ойынша «Адам бойында өмірге деген құлшыныспен қатар не тұрады?»", options: ["Билікке деген ерік және өмірдің трагизмі мен құндылықтарды қайта бағалау", "Тек бейтараптық", "Тек ұйқы", "Тек қорқақтық"], answer: "Билікке деген ерік және өмірдің трагизмі мен құндылықтарды қайта бағалау" },
+        { id: 188, q: "188. Аристотельдің этика мәселелеріне арналған трактаты:", options: ["«Никомах этикасы»", "«Мемлекет»", "«Сынға сын»", "«Жағдай»"], answer: "«Никомах этикасы»" },
+        { id: 189, q: "189. Тарих философиясы дегеніміз:", options: ["Тарихи процестің мәні, бағыты, заңдылықтары мен мақсатын зерттейтін сала", "Тек жылдар тізімі", "Тек археологиялық қазба", "Тек карта сызу"], answer: "Тарихи процестің мәні, бағыты, заңдылықтары мен мақсатын зерттейтін сала" },
+        { id: 190, q: "190. Экзистенциализм үшін басты мәселе:", options: ["Адамның өмір сүруі («экзистенция»), еркіндігі, таңдауы мен жауапкершілігі", "Тек тау жыныстары", "Тек планеталар орбитасы", "Тек грамматика"], answer: "Адамның өмір сүруі («экзистенция»), еркіндігі, таңдауы мен жауапкершілігі" },
+        { id: 191, q: "191. Психоанализдің негізін қалаған:", options: ["Зигмунд Фрейд", "И. Павлов", "Э. Дюркгейм", "М. Вебер"], answer: "Зигмунд Фрейд" },
+        { id: 192, q: "192. «Ойлаймын, демек бармын» тезисінің авторы:", options: ["Рене Декарт", "Б. Спиноза", "Ф. Бэкон", "К. Маркс"], answer: "Рене Декарт" },
+        { id: 193, q: "193. Фрейдтің тұжырымы бойынша адамның мінез-құлқын айқындайтын мотив:", options: ["Бейсаналық құштарлықтар мен инстинктік импульстар («Ол»)", "Тек салық заңдары", "Тек геометрия", "Тек ауа температурасы"], answer: "Бейсаналық құштарлықтар мен инстинктік импульстар («Ол»)" },
+        { id: 194, q: "194. Көп құдайға табынушылық:", options: ["Политеизм", "Монотеизм", "Атеизм", "Пантеизм"], answer: "Политеизм" },
+        { id: 195, q: "195. Платон философиясының негізгі категориясы:", options: ["Идея (эйдос)", "Монада", "Ризома", "Гиперреальділік"], answer: "Идея (эйдос)" },
+        { id: 196, q: "196. Үнді философиясындағы «Сананың сөнуі», абсолюттік тыныштық жағдайы:", options: ["Нирвана", "Катарсис", "Абсурд", "Рефлексия"], answer: "Нирвана" },
+        { id: 197, q: "197. «Хакім ата» және «Ақыр заман» еңбектерінің авторы:", options: ["Сүлеймен Бақырғани", "Әл-Фараби", "Абай", "Ы. Алтынсарин"], answer: "Сүлеймен Бақырғани" },
+        { id: 198, q: "198. «Адам табиғатынан жауыз, мейірімсіз» деп пайымдаған Қытай философы:", options: ["Сюнь-цзы", "Мэн-цзы", "Лао-цзы", "Конфуций"], answer: "Сюнь-цзы" },
+        { id: 199, q: "199. «Адам туғанынан, табиғатынан жақсылыққа ұмтылады» деп тұжырымдаған Қытай ойшылы:", options: ["Мэн-цзы", "Сюнь-цзы", "Шан Ян", "Хань Фэй"], answer: "Мэн-цзы" },
+        { id: 200, q: "200. «Атараксия» термині нені білдіреді?", options: ["Жанның мызғымас тыныштығы мен сабырлылығы", "Қатты ашу", "Жылдам қозғалыс", "Күрделі есеп"], answer: "Жанның мызғымас тыныштығы мен сабырлылығы" }
+      ],
+      // 11-тест (201–220)
+      [
+        { id: 201, q: "201. Анаксимандр бар дүниенің түп негізі, алғашқы бастамасы ретінде нені атады?", options: ["Апейронды (шексіз, анықталмаған алғашқы бастау)", "Суды", "Отты", "Ауаны"], answer: "Апейронды (шексіз, анықталмаған алғашқы бастау)" },
+        { id: 202, q: "202. Милет мектебінің негізін салушы:", options: ["Фалес", "Гераклит", "Пифагор", "Зенон"], answer: "Фалес" },
+        { id: 203, q: "203. Гераклит бойынша әлемнің алғашқы бастамасы:", options: ["От (мәңгі жанған от және логос заңдылығы)", "Су", "Топырақ", "Ауа"], answer: "От (мәңгі жанған от және логос заңдылығы)" },
+        { id: 204, q: "204. Буддизмнің алғашқы ақиқаты:", options: ["Өмірде азап (дуккха) бар", "Азап мүлдем жоқ", "Тек байлық — бақыт", "Соғыс — игілік"], answer: "Өмірде азап (дуккха) бар" },
+        { id: 205, q: "205. «Өмірді» материяның имманентті қасиетіне кіргізетін және «тірі» мен «өлі» арасындағы шекараны теріске шығаратын концепция:", options: ["Гилозоизм", "Механицизм", "Агностицизм", "Номинализм"], answer: "Гилозоизм" },
+        { id: 206, q: "206. Жасаушы, жаратушы адам:", options: ["Homo faber", "Homo ludens", "Homo sapiens", "Homo economicus"], answer: "Homo faber" },
+        { id: 207, q: "207. «Homo ludens» («Ойнаушы адам») тұжырымының авторы:", options: ["Йохан Хейзинга", "Ч. Дарвин", "Р. Декарт", "О. Конт"], answer: "Йохан Хейзинга" },
+        { id: 208, q: "208. «Адам — символдық жануар» тұжырымының авторы:", options: ["Эрнст Кассирер", "Т. Гоббс", "Ф. Бэкон", "А. Камю"], answer: "Эрнст Кассирер" },
+        { id: 209, q: "209. «Адам — ойлаушы бұтақ (қамыс)» тұжырымының авторы:", options: ["Блез Паскаль", "Ж. Бодрийяр", "К. Маркс", "М. Вебер"], answer: "Блез Паскаль" },
+        { id: 210, q: "210. Мәңгі бостандықты, азаттықты білдіретін үнді философиясының ұғымы:", options: ["Мокша (немесе нирвана)", "Карма", "Сансара", "Каста"], answer: "Мокша (немесе нирвана)" },
+        { id: 211, q: "211. Жанның қайта туылуын білдіретін ұғым:", options: ["Реинкарнация / сансара", "Катарсис", "Императив", "Дедукция"], answer: "Реинкарнация / сансара" },
+        { id: 212, q: "212. Рухани бостандықты білдіретін ұғым:", options: ["Мокша / нирвана (рухани азаттық)", "Догма", "Репрессия", "Монополия"], answer: "Мокша / нирвана (рухани азаттық)" },
+        { id: 213, q: "213. Қытай философиясындағы «Дао» ұғымы мынаны білдіреді:", options: ["Әлемнің табиғи жолы, ғарыштық заңдылығы мен тәртібі", "Тек әскери жарғы", "Сауда келісімі", "Тек геометрия"], answer: "Әлемнің табиғи жолы, ғарыштық заңдылығы мен тәртібі" },
+        { id: 214, q: "214. Конфуций философиясында бала мен әке арасындағы құрметті білдіретін ұғым:", options: ["Сяо (ұрпақ парызы / ата-анаға құрмет)", "Абсурд", "Ризома", "Симулякр"], answer: "Сяо (ұрпақ парызы / ата-анаға құрмет)" },
+        { id: 215, q: "215. Конфуций философиясында адамгершілікті білдіретін этикалық категория:", options: ["Жэнь (адамгершілік, сүйіспеншілік)", "Нигилизм", "Фатализм", "Солипсизм"], answer: "Жэнь (адамгершілік, сүйіспеншілік)" },
+        { id: 216, q: "216. «Адам — саяси жануар» тұжырымының авторы:", options: ["Аристотель", "Ницше", "Фрейд", "Юм"], answer: "Аристотель" },
+        { id: 217, q: "217. «Адам — қарапайым көпшілік өкілі» («бұқара адамы») тұжырымының авторы:", options: ["Хосе Ортега-и-Гассет", "Фалес", "Парменид", "Анаксимен"], answer: "Хосе Ортега-и-Гассет" },
+        { id: 218, q: "218. «Бір өлшемді адам» тұжырымының авторы:", options: ["Герберт Маркузе", "Дж. Локк", "Т. Мор", "Әл-Кинди"], answer: "Герберт Маркузе" },
+        { id: 219, q: "219. Ф. Ницше бойынша жоғарғы құндылықтардың құнсыздануы, жоғалуы:", options: ["Нигилизм", "Гуманизм", "Альтруизм", "Рационализм"], answer: "Нигилизм" },
+        { id: 220, q: "220. К. Юнг бойынша миф пен дінде сақталған жалпыадамзаттық тәжірибе мен ұжымдық бейсаналық бейнелері:", options: ["Архетиптер", "Атомдар", "Тартылыс күші", "Элементтер"], answer: "Архетиптер" }
+      ],
+      // 12-тест (221–240)
+      [
+        { id: 221, q: "221. Феноменологиялық мектептің негізін қалаушы:", options: ["Эдмунд Гуссерль", "О. Конт", "Ф. Бэкон", "Дж. Беркли"], answer: "Эдмунд Гуссерль" },
+        { id: 222, q: "222. Э. Гуссерль бойынша заттардың ойша мәні мен сана бағыттылығын білдіретін ұғымдар:", options: ["Интенционалдылық және эйдетикалық редукция", "Табиғи сұрыпталу", "Гелиоцентризм", "Механизм"], answer: "Интенционалдылық және эйдетикалық редукция" },
+        { id: 223, q: "223. Философиялық герменевтиканың негізін қалаушылардың бірі:", options: ["Ханс-Георг Гадамер (және Ф. Шлейермахер)", "З. Фрейд", "Ч. Пирс", "Т. Гоббс"], answer: "Ханс-Георг Гадамер (және Ф. Шлейермахер)" },
+        { id: 224, q: "224. Ж. П. Сартр бойынша болмыстың абсурдтығын сезіну:", options: ["Адамның болмыстың мәнсіздігі мен кездейсоқтығын сезінуі («жүрек айнуы» күйі)", "Тек ұйықтап жатқанда", "Тек есеп шығарғанда", "Тек табиғат суретін салғанда"], answer: "Адамның болмыстың мәнсіздігі мен кездейсоқтығын сезінуі («жүрек айнуы» күйі)" },
+        { id: 225, q: "225. Структурализмнің негізін қалаушылардың бірі:", options: ["Клод Леви-Стросс (және Ф. де Соссюр)", "И. Кант", "А. Шопенгауэр", "Фалес"], answer: "Клод Леви-Стросс (және Ф. де Соссюр)" },
+        { id: 226, q: "226. «Автордың өлімі» тұжырымының авторы:", options: ["Ролан Барт (және М. Фуко)", "Аристотель", "Р. Декарт", "Абай"], answer: "Ролан Барт (және М. Фуко)" },
+        { id: 227, q: "227. Белгілі бір дәуірге тән білімді жинақтау, сақтау және жаңғырту туралы идеялардың жиынтығы; білім құрылымы:", options: ["Эпистема (М. Фуко бойынша)", "Симулякр", "Монада", "Апейрон"], answer: "Эпистема (М. Фуко бойынша)" },
+        { id: 228, q: "228. «Білім — билік» теориясының авторы:", options: ["Мишель Фуко", "Г. Лейбниц", "Дж. Локк", "К. Поппер"], answer: "Мишель Фуко" },
+        { id: 229, q: "229. Аналитикалық философияның негізін қалаушылар:", options: ["Бертран Рассел және Джордж Эдвард Мур (және Г. Фреге, Л. Витгенштейн)", "Т. Мор және Т. Кампанелла", "Ф. Ницше және А. Камю", "А. Ясауи және Әл-Фараби"], answer: "Бертран Рассел және Джордж Эдвард Мур (және Г. Фреге, Л. Витгенштейн)" },
+        { id: 230, q: "230. Философиядағы сенсорлық деректердің рөлі мен мағынасын абсолюттендіретін бағыт:", options: ["Сенсуализм", "Рационализм", "Априоризм", "Схоластика"], answer: "Сенсуализм" },
+        { id: 231, q: "231. Индукция — бұл:", options: ["Жеке фактілер мен бақылаулардан жалпы тұжырымға көшу әдісі", "Жалпы ережеден жеке қорытынды шығару", "Затты ойша бөлшектеу", "Нәрсені басқа затпен салыстыру"], answer: "Жеке фактілер мен бақылаулардан жалпы тұжырымға көшу әдісі" },
+        { id: 232, q: "232. Дедукция — ол:", options: ["Жалпы заңдылық немесе алғышарттан жеке қорытынды шығару әдісі", "Тек жеке түйсік", "Тек кездейсоқ болжам", "Тек сурет салу"], answer: "Жалпы заңдылық немесе алғышарттан жеке қорытынды шығару әдісі" },
+        { id: 233, q: "233. Диалектикалық әдісті жүйелі дамытқан ойшыл:", options: ["Георг Вильгельм Фридрих Гегель", "О. Конт", "Дж. Беркли", "Эпикур"], answer: "Георг Вильгельм Фридрих Гегель" },
+        { id: 234, q: "234. Қозғалыс пен дамудың қайнаркөзін зерттейтін, қозғаушы күштерді анықтайтын диалектика заңы:", options: ["Қарама-қарсылықтардың бірлігі мен күресі заңы", "Сандық өзгерістердің сапалық өзгерістерге өту заңы", "Теріске шығаруды теріске шығару заңы", "Бүкіләлемдік тартылыс заңы"], answer: "Қарама-қарсылықтардың бірлігі мен күресі заңы" },
+        { id: 235, q: "235. Даму мен өзгеріс механизмін және үрдісін зерттейтін диалектика заңы:", options: ["Сандық өзгерістердің сапалық өзгерістерге өту заңы", "Қарама-қарсылықтардың бірлігі мен күресі заңы", "Теріске шығаруды теріске шығару заңы", "Энергия сақталу заңы"], answer: "Сандық өзгерістердің сапалық өзгерістерге өту заңы" },
+        { id: 236, q: "236. Даму мен өзгерістің бағытын айқындайтын диалектика заңы:", options: ["Теріске шығаруды теріске шығару заңы", "Сандық өзгерістердің сапалық өзгерістерге өту заңы", "Қарама-қарсылықтардың бірлігі мен күресі заңы", "Инерция заңы"], answer: "Теріске шығаруды теріске шығару заңы" },
+        { id: 237, q: "237. Таным теориясындағы «ақиқатқа» мағынасы жағынан қарама-қарсы ұғым:", options: ["Жалғандық (қателік)", "Дәлел", "Тәжірибе", "Ұғым"], answer: "Жалғандық (қателік)" },
+        { id: 238, q: "238. Жердегі өмірдің жат планеталық шығу тегі концепциясы ғылыми танымның қай түріне жатады?", options: ["Гипотезаға", "Аксиомаға", "Догмаға", "Аңызға"], answer: "Гипотезаға" },
+        { id: 239, q: "239. Адамның табиғи сұрыпталу және генетикалық мутациялар арқылы шығу тегі туралы теория авторы:", options: ["Чарлз Дарвин", "И. Ньютон", "Г. Галилей", "И. Кант"], answer: "Чарлз Дарвин" },
+        { id: 240, q: "240. Қарама-қарсылықтардың бірлігі мен күресі заңының негізгі категориялары:", options: ["Теңдік, айырмашылық, қарама-қарсылық, қайшылық", "Сан, сапа, өлшем", "Теріске шығару, сабақтастық", "Түс, дыбыс, иіс"], answer: "Теңдік, айырмашылық, қарама-қарсылық, қайшылық" }
+      ],
+      // 13-тест (241–260)
+      [
+        { id: 241, q: "241. Прагматизм философиясының орталық категориясы:", options: ["Практикалық пайдалылық / нәтиже (табыс)", "Таза субстанция", "Нирвана", "Апейрон"], answer: "Практикалық пайдалылық / нәтиже (табыс)" },
+        { id: 242, q: "242. Прагматизм бойынша адам:", options: ["Мәселелерді шешетін және тәжірибеде нәтижеге ұмтылатын белсенді іс-әрекет иесі", "Пассивті бақылаушы", "Тек елес", "Тек табиғат құбылысы"], answer: "Мәселелерді шешетін және тәжірибеде нәтижеге ұмтылатын белсенді іс-әрекет иесі" },
+        { id: 243, q: "243. Прагматизм бойынша білім — бұл:", options: ["Іс-әрекеттің табыстылығын қамтамасыз ететін құрал (аспап)", "Тек кітаптағы жазу", "Жетуге болмайтын құпия", "Кездейсоқ шу"], answer: "Іс-әрекеттің табыстылығын қамтамасыз ететін құрал (аспап)" },
+        { id: 244, q: "244. Кез келген ғылыми білім гипотетикалық сипатқа ие және қателікке ұшырауы мүмкін дейтін тұжырым:", options: ["Фаллибилизм", "Догматизм", "Абсолютизм", "Фатализм"], answer: "Фаллибилизм" },
+        { id: 245, q: "245. Қазақстандық диалектикалық мектептің негізін қалаушылардың бірі:", options: ["Әбдімәлік Нысанбаев (немесе Ж. Әбділдин)", "Р. Декарт", "Дж. Локк", "А. Камю"], answer: "Әбдімәлік Нысанбаев (немесе Ж. Әбділдин)" },
+        { id: 246, q: "246. «Өнер — барлық жанды/жануарлар әлеміне еліктеу» тұжырымына жақын антикалық көзқарас:", options: ["Мимесис (еліктеу теориясы)", "Постмодернизм", "Сциентизм", "Аналитикалық философия"], answer: "Мимесис (еліктеу теориясы)" },
+        { id: 247, q: "247. Өнердің шынайылыққа еліктеуі:", options: ["Мимесис", "Катарсис", "Апория", "Симуляция"], answer: "Мимесис" },
+        { id: 248, q: "248. И. Канттың өнерді жіктеуі:", options: ["Сөздік өнер, бейнелеу өнері және сезімдік ойын өнері", "Тек спорт түрлері", "Тек әскери өнер", "Тек кулинария"], answer: "Сөздік өнер, бейнелеу өнері және сезімдік ойын өнері" },
+        { id: 249, q: "249. Философиядағы ойын тұжырымының авторы:", options: ["Йохан Хейзинга (және Х.-Г. Гадамер)", "О. Конт", "Т. Гоббс", "Фалес"], answer: "Йохан Хейзинга (және Х.-Г. Гадамер)" },
+        { id: 250, q: "250. Кеңістіктік немесе пластикалық өнер түрі:", options: ["Кескіндеме, мүсін, сәулет өнері", "Музыка және поэзия", "Кино және театр", "Би және опера"], answer: "Кескіндеме, мүсін, сәулет өнері" },
+        { id: 251, q: "251. Уақыттық немесе динамикалық өнер түрі:", options: ["Музыка және әдебиет (поэзия)", "Сәулет және мүсін", "Кескіндеме және графика", "Көгалдандыру"], answer: "Музыка және әдебиет (поэзия)" },
+        { id: 252, q: "252. Синтетикалық өнер түрі:", options: ["Театр, кино, опера, цирк", "Тек графика", "Тек мүсін", "Тек қыш құмыра"], answer: "Театр, кино, опера, цирк" },
+        { id: 253, q: "253. Күн әлемнің орталығы, ал Жер және қалған планеталар оны айналады деген көзқарас:", options: ["Гелиоцентризм", "Геоцентризм", "Антропоцентризм", "Теоцентризм"], answer: "Гелиоцентризм" },
+        { id: 254, q: "254. Жер әлемнің орталығы, ал Күн және басқа планеталар оны айналады деген тұжырым:", options: ["Геоцентризм", "Гелиоцентризм", "Пантеизм", "Солипсизм"], answer: "Геоцентризм" },
+        { id: 255, q: "255. «Мәдени индустрия» ұғымын қолданысқа енгізгендер:", options: ["Макс Хоркхаймер және Теодор Адорно", "Сократ және Платон", "Фалес және Анаксимен", "Ш. Монтескье және Дж. Локк"], answer: "Макс Хоркхаймер және Теодор Адорно" },
+        { id: 256, q: "256. Өнер туындылары мен нысандарды арамдату, қирату және жою:", options: ["Вандализм", "Меценаттық", "Реставрация", "Коллекциялау"], answer: "Вандализм" },
+        { id: 257, q: "257. Граффити, тэги, стикер-арт, постерлер және көше инсталляцияларынан тұратын өнер түрі:", options: ["Стрит-арт (көше өнері)", "Классикалық балет", "Академиялық портрет", "Готикалық собор"], answer: "Стрит-арт (көше өнері)" },
+        { id: 258, q: "258. «Мәдениеттану» терминін жеке ғылыми пән ретінде енгізген ғалым:", options: ["Лесли Уайт", "Р. Декарт", "И. Кант", "Аристотель"], answer: "Лесли Уайт" },
+        { id: 259, q: "259. Бұқаралық мәдениет пен өнердің негізгі жанрлары:", options: ["Поп-музыка, блокбастер, комикс, ток-шоу, бестселлер", "Тек антикалық трагедия", "Тек шіркеу хоры", "Тек ғылыми монография"], answer: "Поп-музыка, блокбастер, комикс, ток-шоу, бестселлер" },
+        { id: 260, q: "260. Әлемнің көптүрлілігін геометриялық фигуралар арқылы тасымалдайтын бейнелеу өнер бағыты:", options: ["Кубизм", "Сюрреализм", "Импрессионизм", "Романтизм"], answer: "Кубизм" }
+      ],
+      // 14-тест (261–280)
+      [
+        { id: 261, q: "261. Әлеммен қанағаттанбаушылық, күйзеліс, ішкі толқу сезімін сипаттайтын өнер бағыты:", options: ["Экспрессионизм", "Классицизм", "Реализм", "Академизм"], answer: "Экспрессионизм" },
+        { id: 262, q: "262. Түрлі түсті жазықтық пен қарапайым геометриялық фигуралардың комбинациясынан тұратын өнер бағыты:", options: ["Супрематизм (К. Малевич)", "Барокко", "Рококо", "Натурализм"], answer: "Супрематизм (К. Малевич)" },
+        { id: 263, q: "263. Бізге жеткен ежелгі дала заңдары мен әділеттілік өсиеттерінің бірі:", options: ["Қасым ханның «Қасқа жолы» / Есім ханның «Ескі жолы» / дала билерінің өсиеттері", "Хаммурапи кодексі", "Юстиниан заңдары", "Магна Карта"], answer: "Қасым ханның «Қасқа жолы» / Есім ханның «Ескі жолы» / дала билерінің өсиеттері" },
+        { id: 264, q: "264. Шыңғыс ханның «Ұлы ережелер жинағы»:", options: ["«Ұлы Яса» (Жасақ)", "«Жеті жарғы»", "«Русская правда»", "«Диуани Хикмет»"], answer: "«Ұлы Яса» (Жасақ)" },
+        { id: 265, q: "265. Қазақ даласында ХХ ғасырдың басына дейін басшылыққа алынған Тәуке ханның заңдар жинағы:", options: ["«Жеті жарғы»", "«Яса»", "«Құтадғу білік»", "«Тарихи Рашиди»"], answer: "«Жеті жарғы»" },
+        { id: 266, q: "266. Сал-серілік дәстүрді ұстанған, «Құлагер», «Маңмаңгер» әндерінің авторы:", options: ["Ақан сері Қорамсаұлы", "Мұқағали Мақатаев", "Шәкәрім Құдайбердіұлы", "Ыбырай Алтынсарин"], answer: "Ақан сері Қорамсаұлы" },
+        { id: 267, q: "267. Халық арасында «Көмекей әулие» атанған абыз жырау:", options: ["Бұқар жырау Қалқаманұлы", "Жиембет жырау", "Доспамбет жырау", "Шалкиіз жырау"], answer: "Бұқар жырау Қалқаманұлы" },
+        { id: 268, q: "268. Қазақ тілі мен әдебиеттану ғылымының бастауында тұрған ғалым, «Қазақ» газетінің редакторы:", options: ["Ахмет Байтұрсынұлы", "Әлихан Бөкейханов", "Міржақып Дулатұлы", "Мағжан Жұмабаев"], answer: "Ахмет Байтұрсынұлы" },
+        { id: 269, q: "269. Қазақ Ұлттық Ғылым академиясының бірінші академигі:", options: ["Қаныш Имантайұлы Сәтбаев", "Шоқан Уәлиханов", "Әлкей Марғұлан", "Мұхтар Әуезов"], answer: "Қаныш Имантайұлы Сәтбаев" },
+        { id: 270, q: "270. «Өнер-білім, бәрі де оқуменен табылған» сөзінің авторы:", options: ["Ыбырай Алтынсарин", "Абай Құнанбайұлы", "Махамбет Өтемісұлы", "Біржан сал"], answer: "Ыбырай Алтынсарин" },
+        { id: 271, q: "271. Абайдың «Адам баласының ең жаманы — талапсыздық» деген сөзі қай қара сөзінде айтылған?", options: ["Төртінші қара сөзінде", "Отыз жетінші қара сөзінде", "Он жетінші қара сөзінде", "Бірінші қара сөзінде"], answer: "Төртінші қара сөзінде" },
+        { id: 272, q: "272. Абай бойынша күллі адамды қор қылатын үш нәрсе:", options: ["Надандық, еріншектік, залымдық", "Ақыл, қайрат, жүрек", "Талап, еңбек, терең ой", "Сенім, үміт, махаббат"], answer: "Надандық, еріншектік, залымдық" },
+        { id: 273, q: "273. Шәкәрім бойынша ұжданды қалыптастыратын үш қасиет:", options: ["Әділет, мейірім (рақым), ақыл/шындық", "Тек байлық пен күш", "Тек кек алу", "Тек қорқыныш"], answer: "Әділет, мейірім (рақым), ақыл/шындық" },
+        { id: 274, q: "274. Ежелгі грек этикасындағы физикалық және өнегелік қасиеттердің үйлесімділігі:", options: ["Калокагатия", "Симулякр", "Нирвана", "Апейрон"], answer: "Калокагатия" },
+        { id: 275, q: "275. «Оян, қазақ» ұранының авторы:", options: ["Міржақып Дулатұлы", "А. Байтұрсынұлы", "Ә. Бөкейханов", "С. Торайғыров"], answer: "Міржақып Дулатұлы" },
+        { id: 276, q: "276. «Бүкілтүркілік Түркістан» идеясын бастаған:", options: ["Мұстафа Шоқай", "Р. Декарт", "Т. Мор", "Ж.-Ж. Руссо"], answer: "Мұстафа Шоқай" },
+        { id: 277, q: "277. «Әділдік жоқ жұртта береке-бірлік болмайды» деген сөздің мәні:", options: ["Қоғам тұрақтылығы мен бірлігінің негізі — әділеттілік (қазақ даналығы)", "Физикалық формула", "Компьютерлік термин", "Астрономиялық заң"], answer: "Қоғам тұрақтылығы мен бірлігінің негізі — әділеттілік (қазақ даналығы)" },
+        { id: 278, q: "278. «Техника философиясы» терминін қолданысқа енгізген:", options: ["Эрнст Капп", "З. Фрейд", "Э. Гуссерль", "А. Камю"], answer: "Эрнст Капп" },
+        { id: 279, q: "279. «Актант» тұжырымының авторы:", options: ["Альгирдас Жюльен Греймас (және Бруно Латур)", "Фалес", "Сократ", "Абай"], answer: "Альгирдас Жюльен Греймас (және Бруно Латур)" },
+        { id: 280, q: "280. Адам жасаған немесе өзгертулер енгізген, мәдени, тарихи немесе ғылыми маңызға ие зат:", options: ["Артефакт", "Апейрон", "Гипотеза", "Аксиома"], answer: "Артефакт" }
+      ],
+      // 15-тест (281–300)
+      [
+        { id: 281, q: "281. Адамның кемелдену, қоғамның гүлдену кезеңіндегі даму заңдылықтарын зерттейтін ғылым:", options: ["Акмеология (пәнаралық зерттеу саласы)", "Тек минералогия", "Тек гидрология", "Тек оптика"], answer: "Акмеология (пәнаралық зерттеу саласы)" },
+        { id: 282, q: "282. Туған өлкесін өркендетуге, әлеуметтік мәселелерді шешуге бағытталған жоба:", options: ["«Туған жер» бағдарламасы", "Тек әскери мобилизация", "Тек экспорттық квота", "Тек архивтік жүйе"], answer: "«Туған жер» бағдарламасы" },
+        { id: 283, q: "283. Адамның өзін белгілі бір ұлтқа жататынын сезінуі, өз халқымен бірлігін білдіретін ұғым:", options: ["Ұлттық сәйкестік (ұлттық бірегейлік)", "Инфляция", "Конденсация", "Рефракция"], answer: "Ұлттық сәйкестік (ұлттық бірегейлік)" },
+        { id: 284, q: "284. ХХІ ғасырдағы дамыған ел дегеніміз:", options: ["Білім, ғылым, озық технология, адам капиталы мен құқықтық жүйесі дамыған ел", "Тек шикізат қоры бар ел", "Тек аумағы үлкен ел", "Тек оқшауланған ел"], answer: "Білім, ғылым, озық технология, адам капиталы мен құқықтық жүйесі дамыған ел" },
+        { id: 285, q: "285. Белгілі бір халықтың мәдениетін сипаттайтын символдар, нормалар, құндылықтар жиынтығы:", options: ["Мәдени код / мәдени жүйе", "Тек геологиялық карта", "Тек электр тізбегі", "Тек механикалық бөлшек"], answer: "Мәдени код / мәдени жүйе" },
+        { id: 286, q: "286. Адамзат қызметінің заттық нәтижелер жиынтығын, материалды өндірісті қамтитын мәдениет түрі:", options: ["Материалдық мәдениет", "Рухани мәдениет", "Мифология", "Этика"], answer: "Материалдық мәдениет" },
+        { id: 287, q: "287. Әдеби ескерткіштер, салт-дәстүр, тіл, білім, ғылым, дін жиынтығын қамтитын мәдениет түрі:", options: ["Рухани мәдениет", "Материалдық мәдениет", "Тек өнеркәсіптік өндіріс", "Тек инфрақұрылым"], answer: "Рухани мәдениет" },
+        { id: 288, q: "288. «Ғылым — қолбасшы, практика — солдат» афоризмінің авторы:", options: ["Климент Тимирязев", "И. Кант", "Сократ", "Ф. Ницше"], answer: "Климент Тимирязев" },
+        { id: 289, q: "289. Жеке меншікті әлеуметтік зұлымдықтың себебі деп сынаған:", options: ["Жан-Жак Руссо (және Т. Мор, К. Маркс)", "А. Смит", "М. Фридман", "Дж. Локк"], answer: "Жан-Жак Руссо (және Т. Мор, К. Маркс)" },
+        { id: 290, q: "290. Стоиктердің этикалық концепциясында идеал ретінде ұсынған бейне:", options: ["Тағдырға сабырлы, парызға адал, өзін-өзі ұстай білетін данагөй", "Тек той тойлаушы", "Тек қорқақ", "Тек күрессіз жан"], answer: "Тағдырға сабырлы, парызға адал, өзін-өзі ұстай білетін данагөй" },
+        { id: 291, q: "291. Ницшенің рационалдылыққа бағытталған негізгі сыны:", options: ["Құрғақ ақыл мен моральдық екіжүзділік өмірдің табиғи күші мен шығармашылық еркін әлсіретеді", "Ақылды пайдалану зиян емес", "Тек математиканы мақтау", "Тек тарихты қайталау"], answer: "Құрғақ ақыл мен моральдық екіжүзділік өмірдің табиғи күші мен шығармашылық еркін әлсіретеді" },
+        { id: 292, q: "292. ХХ ғасыр мәдениетінде иррационализм күшейткен қызығушылық:", options: ["Бейсаналыққа, интуицияға, адам өмірінің экзистенциалды қырлары мен мифке", "Тек арифметикаға", "Тек сызбаға", "Тек бюрократияға"], answer: "Бейсаналыққа, интуицияға, адам өмірінің экзистенциалды қырлары мен мифке" },
+        { id: 293, q: "293. Иррационализм бойынша нағыз шығармашылық актінің қайнар көзі:", options: ["Интуиция, ішкі ерік, шабыт және бейсаналық түйсік", "Тек құрғақ формальды ереже", "Тек көшіру", "Тек механикалық қайталау"], answer: "Интуиция, ішкі ерік, шабыт және бейсаналық түйсік" },
+        { id: 294, q: "294. Постмодернизмнің негізгі сипаттамасы:", options: ["Метанарративтерге күмән, стильдердің араласуы, ирония, интертекстуалдылық", "Қатаң бір ғана догма", "Тек антикалық канон", "Тарихтың толық тоқтауы"], answer: "Метанарративтерге күмән, стильдердің араласуы, ирония, интертекстуалдылық" },
+        { id: 295, q: "295. Ж. Бодрийяр қазіргі мәдениетті қандай ұғыммен байланыстырады?", options: ["Симулякр және гиперреальділікпен", "Монадамен", "Апейронмен", "Катарсиспен"], answer: "Симулякр және гиперреальділікпен" },
+        { id: 296, q: "296. Постмодернистік эстетикаға тән ерекшелік:", options: ["Коллаж, цитаталау, пародия, әртүрлі дәуір мен жанр элементтерін біріктіру", "Тек бір түсті сурет", "Тек сарай сәулеті", "Тек ауызша эпос"], answer: "Коллаж, цитаталау, пародия, әртүрлі дәуір мен жанр элементтерін біріктіру" },
+        { id: 297, q: "297. Техника философиясының негізгі пәні:", options: ["Техниканың мәні, даму заңдылықтары, ғылыммен байланысы және адам мен қоғамға ықпалы", "Тек компьютер бөлшектерін жөндеу", "Тек ауыл шаруашылығы", "Тек астрономия"], answer: "Техниканың мәні, даму заңдылықтары, ғылыммен байланысы және адам мен қоғамға ықпалы" },
+        { id: 298, q: "298. «Технологиялық детерминизм» дегеніміз:", options: ["Қоғам құрылымы мен мәдени өзгерістердің шешуші факторы — технологияның дамуы дейтін көзқарас", "Технология қоғамға мүлдем әсер етпейді", "Тек дін бәрін шешеді", "Тек климат бәрін шешеді"], answer: "Қоғам құрылымы мен мәдени өзгерістердің шешуші факторы — технологияның дамуы дейтін көзқарас" },
+        { id: 299, q: "299. «Технооптимизм» деген:", options: ["Ғылыми-техникалық прогрестің адамзат мәселелерін шешіп, өмірді жақсартатынына сенім", "Техниканы толық жоюға шақыру", "Ғылымнан бас тарту", "Пессимизм"], answer: "Ғылыми-техникалық прогрестің адамзат мәселелерін шешіп, өмірді жақсартатынына сенім" },
+        { id: 300, q: "300. Мануэль Кастельстің «желілік қоғам» концепциясы қай құбылыспен байланысты?", options: ["Ақпараттық-коммуникациялық технологиялар мен сандық желілердің қоғамдық құрылымды өзгертуімен", "Тас дәуірімен", "Феодалдық басыбайлылықпен", "Тек ауызша хабармен"], answer: "Ақпараттық-коммуникациялық технологиялар мен сандық желілердің қоғамдық құрылымды өзгертуімен" }
+      ],
+      // 16-тест (301–320)
+      [
+        { id: 301, q: "301. Қазіргі техниканың «бірөлшемді адамды» қалыптастыратынын атап көрсеткен философ:", options: ["Герберт Маркузе", "Фалес", "Сократ", "Дж. Локк"], answer: "Герберт Маркузе" },
+        { id: 302, q: "302. ЖИ философиясының негізгі сұрағы:", options: ["Машиналар ойлай ала ма, сана табиғаты неде және ЖИ-дің этикалық жауапкершілігі қандай?", "Жердің жасы нешеде?", "Су қандай температурада қайнайды?", "Грек әліпбиінде неше әріп бар?"], answer: "Машиналар ойлай ала ма, сана табиғаты неде және ЖИ-дің этикалық жауапкершілігі қандай?" },
+        { id: 303, q: "303. Трансгуманизммен байланысты тұжырым:", options: ["Ғылым мен технология көмегімен адамның физикалық және когнитивтік мүмкіндіктерін арттыру", "Адамды табиғи күйде еш өзгеріссіз қалдыру", "Барлық технологияны жою", "Аскетизм"], answer: "Ғылым мен технология көмегімен адамның физикалық және когнитивтік мүмкіндіктерін арттыру" },
+        { id: 304, q: "304. Бір топтың басқа топқа үстемдігін айқындайтын термин:", options: ["Гегемония", "Гармония", "Симметрия", "Изоляция"], answer: "Гегемония" },
+        { id: 305, q: "305. Қоғамдық сананың синкретикалық түрі:", options: ["Мифологиялық сана", "Тек математикалық логика", "Тек құқықтық норма", "Тек статистика"], answer: "Мифологиялық сана" },
+        { id: 306, q: "306. Антикалық эстетиканың жан мен тәнді тазарту, рухи сергектену категориясы:", options: ["Катарсис", "Деструкция", "Инфляция", "Аберрация"], answer: "Катарсис" },
+        { id: 307, q: "307. Конфуций бойынша адамгершілік мінез-құлықты қалыптастыратын негізгі қағида:", options: ["Ли (әдеп, рәсім, қоғамдық тәртіп) және жэнь (адамгершілік)", "Заңсыздық пен анархия", "Өзімшілдік", "Кек алу"], answer: "Ли (әдеп, рәсім, қоғамдық тәртіп) және жэнь (адамгершілік)" },
+        { id: 308, q: "308. Бұқаралық санаға ықпал ету үшін фактілерді бұрмалап біріктіру арқылы үстірт тұжырым жасау әдісі:", options: ["Манипуляция / пропаганда", "Ғылыми эксперимент", "Логикалық дәлел", "Аксиоматика"], answer: "Манипуляция / пропаганда" },
+        { id: 309, q: "309. Адам өмірінің мәні, оның тұлғалық болмысы жайлы батыс философиясындағы иррационалистік бағыт:", options: ["Экзистенциализм", "Позитивизм", "Атомизм", "Механицизм"], answer: "Экзистенциализм" },
+        { id: 310, q: "310. Өмір үшін күрескен, ажалмен айқасқан және өнерден рухани қуат іздеген тұлға бейнесі:", options: ["Өмір сүру еркі мен шығармашылық қарсыласу бейнесі (мысалы, Қорқыт ата бейнесі)", "Еріксіз көшірме", "Тек саны бар белгі", "Кездейсоқ сан"], answer: "Өмір сүру еркі мен шығармашылық қарсыласу бейнесі (мысалы, Қорқыт ата бейнесі)" },
+        { id: 311, q: "311. Құндылықтар жүйесіндегі ең жоғары құндылық:", options: ["Адам өмірі, бостандық, ар-ұждан, әділеттілік, ақиқат", "Тек уақытша мода", "Тек кездейсоқ олжа", "Тек материалдық қалдық"], answer: "Адам өмірі, бостандық, ар-ұждан, әділеттілік, ақиқат" },
+        { id: 312, q: "312. «Өркениеттер қақтығысы» тұжырымдамасын жасаған ойшыл:", options: ["Сэмюэл Хантингтон", "Р. Декарт", "О. Конт", "Ф. Бэкон"], answer: "Сэмюэл Хантингтон" },
+        { id: 313, q: "313. «Диуан-и Хикмет» («Даналық жайындағы кітап») авторы:", options: ["Қожа Ахмет Ясауи", "Махмұд Қашқари", "Абай", "Шәкәрім"], answer: "Қожа Ахмет Ясауи" },
+        { id: 314, q: "314. Адам психикасын «Ол», «Мен», «Жоғарғы Мен» деп аталған үш қабаттан тұратын тұтастық түрінде түсіндірген ойшыл:", options: ["Зигмунд Фрейд", "Ч. Дарвин", "И. Ньютон", "Аристотель"], answer: "Зигмунд Фрейд" },
+        { id: 315, q: "315. Платонның іліміндегі негізгі идея:", options: ["Шынайы болмыс — мәңгілік идеялар әлемі, ал сезімдік әлем — соның көлеңкесі", "Әлем тек атомдардан тұрады", "Құдай жоқ", "Тек тәжірибе бар"], answer: "Шынайы болмыс — мәңгілік идеялар әлемі, ал сезімдік әлем — соның көлеңкесі" },
+        { id: 316, q: "316. «Үш әлем» (физикалық, ментальдық, объективті білім) теориясын ұсынған постпозитивизм өкілі:", options: ["Карл Поппер", "Фалес", "Т. Гоббс", "З. Фрейд"], answer: "Карл Поппер" },
+        { id: 317, q: "317. Философияның қоғамдағы негізгі қызметтері:", options: ["Дүниетанымдық, әдіснамалық, аксиологиялық, сыни және болжамдық", "Тек әскери және қаржылық", "Тек есептеу және архивтік", "Тек ойын-сауықтық"], answer: "Дүниетанымдық, әдіснамалық, аксиологиялық, сыни және болжамдық" },
+        { id: 318, q: "318. Әл-Фарабидің «Қайырымды қала тұрғындары» трактатының негізгі идеясы:", options: ["Қайырымды қоғамның іргесі білімге, ынтымаққа және әділ басшылыққа сүйенуі тиіс", "Қоғамда әділетсіздік басым болуы керек", "Тек жеке пайда маңызды", "Мемлекет қажет емес"], answer: "Қайырымды қоғамның іргесі білімге, ынтымаққа және әділ басшылыққа сүйенуі тиіс" },
+        { id: 319, q: "319. Эмпиризм мен рационализмнің танымдағы өзара толықтырушылығы:", options: ["Тәжірибе танымға бастапқы материал береді, ал ақыл-ой оны жүйелеп, қорытынды шығарады", "Екеуі бір-бірін мүлдем жоққа шығарады", "Тек сезім жеткілікті", "Тек ақыл жеткілікті"], answer: "Тәжірибе танымға бастапқы материал береді, ал ақыл-ой оны жүйелеп, қорытынды шығарады" },
+        { id: 320, q: "320. Қазақ философиясындағы «толық адам» мен «ар-ұждан» ілімдерінің ортақ өзегі:", options: ["Адамгершілік, білім, еңбек және рухани кемелдікке ұмтылу", "Тек сыртқы даңқ", "Тек мал жинау", "Немқұрайлылық"], answer: "Адамгершілік, білім, еңбек және рухани кемелдікке ұмтылу" }
+      ]
+    ];
+
+    const ALL_QUESTIONS = [];
+    TESTS.forEach((group, idx) => {
+      const testNum = idx + 1;
+      group.forEach(item => ALL_QUESTIONS.push({ ...item, testNum }));
+    });
+    const QUESTION_BY_ID = new Map(ALL_QUESTIONS.map(q => [q.id, q]));
+
+    // =========================================================================
+    // 2. LOCALSTORAGE STATE & PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = "philo_kz_trainer_v2";
+
+    function loadStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { bestScores: {}, learnedIds: [], mistakeIds: [] };
+        const parsed = JSON.parse(raw);
+        return {
+          bestScores: parsed.bestScores && typeof parsed.bestScores === "object" ? parsed.bestScores : {},
+          learnedIds: Array.isArray(parsed.learnedIds) ? parsed.learnedIds : [],
+          mistakeIds: Array.isArray(parsed.mistakeIds) ? parsed.mistakeIds : []
+        };
+      } catch (e) {
+        return { bestScores: {}, learnedIds: [], mistakeIds: [] };
+      }
+    }
+
+    const stored = loadStorage();
+
+    const state = {
+      view: "home",          // "home" | "quiz" | "flashcards" | "summary"
+      sourceType: "test",    // "test" | "mistakes"
+      activeTestNum: 1,
+      search: "",
+      shuffleQuestions: false,
+      shuffleOptions: true,
+      deck: [],
+      index: 0,
+      answers: {},           // { [qId]: { selected: string, isCorrect: boolean } }
+      renderedOptions: {},   // { [qId]: string[] }
+      flipped: false,
+      bestScores: stored.bestScores,
+      learned: new Set(stored.learnedIds),
+      mistakes: new Set(stored.mistakeIds)
+    };
+
+    function saveStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          bestScores: state.bestScores,
+          learnedIds: Array.from(state.learned),
+          mistakeIds: Array.from(state.mistakes)
+        }));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+    }
+
+    // =========================================================================
+    // 3. HELPERS
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    let toastTimer = null;
+    function showToast(text) {
+      const el = document.getElementById("toast");
+      el.textContent = text;
+      el.style.display = "block";
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.style.display = "none";
+      }, 2200);
+    }
+
+    function updateHeader() {
+      const learnedCount = state.learned.size;
+      const pct = Math.round((learnedCount / 320) * 100);
+      document.getElementById("overall-progress-text").textContent = `${learnedCount} / 320 (${pct}%)`;
+      document.getElementById("overall-progress-bar").style.width = `${pct}%`;
+      document.getElementById("mistakes-badge").textContent = String(state.mistakes.size);
+    }
+
+    function prepareOptionsForDeck() {
+      state.renderedOptions = {};
+      state.deck.forEach(q => {
+        state.renderedOptions[q.id] = state.shuffleOptions ? shuffleArray(q.options) : q.options.slice();
+      });
+    }
+
+    // =========================================================================
+    // 4. NAVIGATION & ACTIONS
+    // =========================================================================
+    function goHome() {
+      state.view = "home";
+      render();
+    }
+
+    function startTest(testNum, mode) {
+      state.view = mode; // "quiz" or "flashcards"
+      state.sourceType = "test";
+      state.activeTestNum = testNum;
+      const base = TESTS[testNum - 1].map(q => ({ ...q, testNum }));
+      state.deck = state.shuffleQuestions ? shuffleArray(base) : base;
+      state.index = 0;
+      state.answers = {};
+      state.flipped = false;
+      prepareOptionsForDeck();
+      render();
+    }
+
+    function startMistakes(mode = "quiz") {
+      const list = Array.from(state.mistakes)
+        .map(id => QUESTION_BY_ID.get(id))
+        .filter(Boolean);
+
+      if (list.length === 0) {
+        showToast("Қателер тізімі бос! Барлық сұрақ дұрыс орындалған.");
+        return;
+      }
+
+      state.view = mode;
+      state.sourceType = "mistakes";
+      state.deck = state.shuffleQuestions ? shuffleArray(list) : list;
+      state.index = 0;
+      state.answers = {};
+      state.flipped = false;
+      prepareOptionsForDeck();
+      render();
+    }
+
+    function toggleShuffleQuestions(checked) {
+      state.shuffleQuestions = checked;
+      if (state.view === "quiz" || state.view === "flashcards") {
+        const base = state.sourceType === "test"
+          ? TESTS[state.activeTestNum - 1].map(q => ({ ...q, testNum: state.activeTestNum }))
+          : Array.from(state.mistakes).map(id => QUESTION_BY_ID.get(id)).filter(Boolean);
+        state.deck = checked ? shuffleArray(base) : base;
+        state.index = 0;
+        state.answers = {};
+        state.flipped = false;
+        prepareOptionsForDeck();
+        render();
+      }
+    }
+
+    function toggleShuffleOptions(checked) {
+      state.shuffleOptions = checked;
+      state.deck.forEach(q => {
+        if (!state.answers[q.id]) {
+          state.renderedOptions[q.id] = checked ? shuffleArray(q.options) : q.options.slice();
+        }
+      });
+      render();
+    }
+
+    function handleQuizAnswer(qId, optionText) {
+      if (state.answers[qId]) return;
+      const q = QUESTION_BY_ID.get(qId);
+      if (!q) return;
+
+      const isCorrect = optionText === q.answer;
+      state.answers[qId] = { selected: optionText, isCorrect };
+
+      if (isCorrect) {
+        state.learned.add(qId);
+        state.mistakes.delete(qId);
+      } else {
+        state.mistakes.add(qId);
+        state.learned.delete(qId);
+      }
+
+      saveStorage();
+      updateHeader();
+      render();
+    }
+
+    function nextItem() {
+      if (state.index < state.deck.length - 1) {
+        state.index += 1;
+        state.flipped = false;
+        render();
+      } else {
+        completeSession();
+      }
+    }
+
+    function prevItem() {
+      if (state.index > 0) {
+        state.index -= 1;
+        state.flipped = false;
+        render();
+      }
+    }
+
+    function jumpTo(idx) {
+      if (idx >= 0 && idx < state.deck.length) {
+        state.index = idx;
+        state.flipped = false;
+        render();
+      }
+    }
+
+    function completeSession() {
+      if (state.sourceType === "test" && state.view === "quiz") {
+        let score = 0;
+        state.deck.forEach(q => {
+          if (state.answers[q.id] && state.answers[q.id].isCorrect) score += 1;
+        });
+        const prev = state.bestScores[state.activeTestNum];
+        if (prev === undefined || score > prev) {
+          state.bestScores[state.activeTestNum] = score;
+        }
+        saveStorage();
+        updateHeader();
+      }
+      state.view = "summary";
+      render();
+    }
+
+    function flipFlashcard() {
+      state.flipped = !state.flipped;
+      const el = document.getElementById("fc-inner");
+      if (el) el.classList.toggle("is-flipped", state.flipped);
+    }
+
+    function rateFlashcard(qId, known) {
+      if (known) {
+        state.learned.add(qId);
+        state.mistakes.delete(qId);
+        state.answers[qId] = { selected: "Білдім", isCorrect: true };
+        showToast("«Білдім» деп сақталды");
+      } else {
+        state.mistakes.add(qId);
+        state.learned.delete(qId);
+        state.answers[qId] = { selected: "Қайталау", isCorrect: false };
+        showToast("«Қатемен жұмыс» тізіміне қосылды");
+      }
+      saveStorage();
+      updateHeader();
+      nextItem();
+    }
+
+    function handleSearchInput(val) {
+      state.search = val;
+      render();
+      const inp = document.getElementById("search-box");
+      if (inp) {
+        inp.focus();
+        inp.setSelectionRange(val.length, val.length);
+      }
+    }
+
+    function clearSearch() {
+      state.search = "";
+      render();
+    }
+
+    function openResetModal() {
+      document.getElementById("reset-modal").classList.add("open");
+    }
+
+    function closeResetModal() {
+      document.getElementById("reset-modal").classList.remove("open");
+    }
+
+    function confirmReset() {
+      state.bestScores = {};
+      state.learned.clear();
+      state.mistakes.clear();
+      saveStorage();
+      updateHeader();
+      closeResetModal();
+      showToast("Барлық прогресс тазаланды");
+      goHome();
+    }
+
+    // =========================================================================
+    // 5. KEYBOARD SHORTCUTS (1-4 to answer, Enter/Space for next or flip)
+    // =========================================================================
+    document.addEventListener("keydown", (e) => {
+      if (document.getElementById("reset-modal").classList.contains("open")) return;
+      if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+
+      if (state.view === "quiz") {
+        const currentQ = state.deck[state.index];
+        if (!currentQ) return;
+        const opts = state.renderedOptions[currentQ.id] || currentQ.options;
+
+        if (["1", "2", "3", "4"].includes(e.key)) {
+          const idx = Number(e.key) - 1;
+          if (!state.answers[currentQ.id] && opts[idx]) {
+            e.preventDefault();
+            handleQuizAnswer(currentQ.id, opts[idx]);
+          }
+        } else if (e.key === "Enter" || e.key === " ") {
+          if (state.answers[currentQ.id]) {
+            e.preventDefault();
+            nextItem();
+          }
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          nextItem();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          prevItem();
+        }
+      } else if (state.view === "flashcards") {
+        if (e.key === " ") {
+          e.preventDefault();
+          flipFlashcard();
+        } else if (e.key === "Enter" || e.key === "ArrowRight") {
+          e.preventDefault();
+          nextItem();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          prevItem();
+        }
+      }
+    });
+
+    // =========================================================================
+    // 6. VIEWS RENDERING
+    // =========================================================================
+    function renderHome() {
+      const app = document.getElementById("app");
+      const query = state.search.trim().toLowerCase();
+
+      let contentHtml = "";
+
+      if (query) {
+        const found = ALL_QUESTIONS.filter(item =>
+          item.q.toLowerCase().includes(query) ||
+          item.answer.toLowerCase().includes(query)
+        );
+
+        if (found.length === 0) {
+          contentHtml = `
+            <div class="summary-box">
+              <h3>Сұрақ табылмады</h3>
+              <p style="color:var(--text-secondary); margin: 8px 0 16px;">
+                «${escapeHtml(state.search)}» сұрауы бойынша нәтиже жоқ.
+              </p>
+              <button class="btn btn-primary" onclick="clearSearch()">Іздеуді тазалау</button>
+            </div>
+          `;
+        } else {
+          contentHtml = `
+            <div style="margin-bottom: 12px; font-size: 13.5px; font-weight: 600; color: var(--text-secondary);">
+              Табылған сұрақтар: ${found.length}
+            </div>
+            <div class="search-list">
+              ${found.map(item => `
+                <div class="search-card">
+                  <div class="search-card-meta">${item.testNum}-тест • Сұрақ №${item.id}</div>
+                  <div class="search-card-q">${escapeHtml(item.q)}</div>
+                  <div class="search-card-a">Дұрыс жауабы: ${escapeHtml(item.answer)}</div>
+                </div>
+              `).join("")}
+            </div>
+          `;
+        }
+      } else {
+        const cards = TESTS.map((group, idx) => {
+          const testNum = idx + 1;
+          const start = idx * 20 + 1;
+          const end = testNum * 20;
+          const best = state.bestScores[testNum];
+          const learnedInTest = group.filter(q => state.learned.has(q.id)).length;
+          const pct = Math.round((learnedInTest / 20) * 100);
+
+          let badge = `<span class="status-badge status-new">Жаңа</span>`;
+          if (best !== undefined) {
+            badge = best >= 16
+              ? `<span class="status-badge status-done">Үздік: ${best}/20</span>`
+              : `<span class="status-badge status-progress">Нәтиже: ${best}/20</span>`;
+          } else if (learnedInTest > 0) {
+            badge = `<span class="status-badge status-progress">${learnedInTest}/20</span>`;
+          }
+
+          return `
+            <div class="test-card ${best !== undefined && best >= 16 ? "passed" : ""}">
+              <div>
+                <div class="test-card-top">
+                  <div>
+                    <div class="test-card-title">${testNum}-тест</div>
+                    <div class="test-card-range">${start}–${end} сұрақ (20 сұрақ)</div>
+                  </div>
+                  ${badge}
+                </div>
+
+                <div style="margin-top: 14px;">
+                  <div class="card-progress-row">
+                    <span>Меңгерілді</span>
+                    <strong>${learnedInTest} / 20 (${pct}%)</strong>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill ${pct === 100 ? "emerald" : ""}" style="width: ${pct}%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="test-card-actions">
+                <button class="btn btn-primary" onclick="startTest(${testNum}, 'quiz')">Тест</button>
+                <button class="btn btn-soft-indigo" onclick="startTest(${testNum}, 'flashcards')">Карточки</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        contentHtml = `<div class="tests-grid">${cards}</div>`;
+      }
+
+      app.innerHTML = `
+        <div class="toolbar">
+          <div class="search-wrap">
+            <input
+              id="search-box"
+              class="search-input"
+              type="text"
+              placeholder="Сұрақ немесе жауап бойынша іздеу (мысалы: Кант, Дуализм, Әл-Фараби)..."
+              value="${escapeHtml(state.search)}"
+              oninput="handleSearchInput(this.value)"
+            />
+            ${state.search ? `<button class="search-clear" onclick="clearSearch()" title="Тазалау">✕</button>` : ""}
+          </div>
+          <div class="toolbar-info">
+            16 тест × 20 сұрақ = 320 сұрақ
+          </div>
+        </div>
+        ${contentHtml}
+      `;
+    }
+
+    function renderSessionHeader(title) {
+      return `
+        <div class="session-topbar">
+          <div class="session-title-group">
+            <button class="btn" onclick="goHome()">← Барлық тесттер</button>
+            <span class="session-heading">${title}</span>
+          </div>
+
+          <div class="toggles-row">
+            <label class="toggle-label">
+              <input
+                type="checkbox"
+                ${state.shuffleQuestions ? "checked" : ""}
+                onchange="toggleShuffleQuestions(this.checked)"
+              />
+              <span>Сұрақтарды араластыру</span>
+            </label>
+            ${state.view === "quiz" ? `
+              <label class="toggle-label">
+                <input
+                  type="checkbox"
+                  ${state.shuffleOptions ? "checked" : ""}
+                  onchange="toggleShuffleOptions(this.checked)"
+                />
+                <span>Нұсқаларды араластыру</span>
+              </label>
+            ` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuiz() {
+      const app = document.getElementById("app");
+      const total = state.deck.length;
+      const q = state.deck[state.index];
+      const ans = state.answers[q.id];
+      const opts = state.renderedOptions[q.id] || q.options;
+      const kazLetters = ["A", "Ә", "Б", "В"];
+
+      let correctCount = 0;
+      Object.values(state.answers).forEach(a => {
+        if (a.isCorrect) correctCount += 1;
+      });
+      const answeredCount = Object.keys(state.answers).length;
+      const progressPct = Math.round(((state.index + 1) / total) * 100);
+
+      const title = state.sourceType === "test"
+        ? `${state.activeTestNum}-тест (${(state.activeTestNum - 1) * 20 + 1}–${state.activeTestNum * 20})`
+        : `Қатемен жұмыс (${total} сұрақ)`;
+
+      const dots = state.deck.map((item, i) => {
+        const a = state.answers[item.id];
+        let cls = "dot-btn";
+        if (i === state.index) cls += " active";
+        else if (a) cls += a.isCorrect ? " correct" : " wrong";
+        return `<button class="${cls}" onclick="jumpTo(${i})">${i + 1}</button>`;
+      }).join("");
+
+      const optionsHtml = opts.map((opt, idx) => {
+        let cls = "opt-btn";
+        if (ans) {
+          if (opt === q.answer) cls += " correct";
+          else if (opt === ans.selected) cls += " wrong";
+          else cls += " faded";
+        }
+        return `
+          <button
+            class="${cls}"
+            ${ans ? "disabled" : ""}
+            onclick="handleQuizAnswer(${q.id}, decodeURIComponent('${encodeURIComponent(opt)}'))"
+          >
+            <span class="opt-key">${kazLetters[idx]}</span>
+            <span>${escapeHtml(opt)}</span>
+          </button>
+        `;
+      }).join("");
+
+      let feedbackHtml = "";
+      if (ans) {
+        feedbackHtml = ans.isCorrect
+          ? `<div class="feedback-box ok">✓ Дұрыс жауап!</div>`
+          : `<div class="feedback-box err">✕ Қате. Дұрыс жауабы: <strong>${escapeHtml(q.answer)}</strong></div>`;
+      }
+
+      app.innerHTML = `
+        <div class="session-wrap">
+          ${renderSessionHeader(title)}
+
+          <div class="status-bar-card">
+            <div class="status-bar-top">
+              <span class="counter-text">Сұрақ ${state.index + 1} / ${total}</span>
+              <span class="score-pill">Дұрыс жауап: ${correctCount} / ${answeredCount}</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: ${progressPct}%"></div>
+            </div>
+            <div class="dots-grid">${dots}</div>
+          </div>
+
+          <div class="quiz-card">
+            <div class="q-badge">${q.testNum}-тест • Базада №${q.id}</div>
+            <div class="q-text">${escapeHtml(q.q)}</div>
+            <div class="options-stack">${optionsHtml}</div>
+            ${feedbackHtml}
+
+            <div class="quiz-footer">
+              <button class="btn" onclick="prevItem()" ${state.index === 0 ? "disabled" : ""}>
+                ← Алдыңғы
+              </button>
+              <span class="kbd-hint">Пернетақта: 1–4 жауап, Enter/Space келесі</span>
+              <button class="btn btn-primary" onclick="nextItem()">
+                ${state.index === total - 1 ? "Нәтижені көру ✓" : "Келесі →"}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFlashcards() {
+      const app = document.getElementById("app");
+      const total = state.deck.length;
+      const q = state.deck[state.index];
+      const progressPct = Math.round(((state.index + 1) / total) * 100);
+
+      const title = state.sourceType === "test"
+        ? `${state.activeTestNum}-тест • Карточки`
+        : `Қатемен жұмыс • Карточки`;
+
+      const dots = state.deck.map((item, i) => {
+        const a = state.answers[item.id];
+        let cls = "dot-btn";
+        if (i === state.index) cls += " active";
+        else if (a) cls += a.isCorrect ? " correct" : " wrong";
+        return `<button class="${cls}" onclick="jumpTo(${i})">${i + 1}</button>`;
+      }).join("");
+
+      app.innerHTML = `
+        <div class="session-wrap">
+          ${renderSessionHeader(title)}
+
+          <div class="status-bar-card">
+            <div class="status-bar-top">
+              <span class="counter-text">Карточка ${state.index + 1} / ${total}</span>
+              <span class="score-pill">Жалпы жатталды: ${state.learned.size} / 320</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: ${progressPct}%"></div>
+            </div>
+            <div class="dots-grid">${dots}</div>
+          </div>
+
+          <div class="flashcard-perspective">
+            <div id="fc-inner" class="flashcard-inner ${state.flipped ? "is-flipped" : ""}" onclick="flipFlashcard()">
+              <div class="flashcard-side">
+                <span class="fc-tag">Сұрақ (${q.testNum}-тест • №${q.id})</span>
+                <div class="fc-body">${escapeHtml(q.q)}</div>
+                <span class="fc-tip">Жауабын көру үшін карточканы басыңыз (немесе Space) ↻</span>
+              </div>
+
+              <div class="flashcard-side flashcard-back">
+                <span class="fc-tag">Дұрыс жауап</span>
+                <div class="fc-body">${escapeHtml(q.answer)}</div>
+                <span class="fc-tip">Сұраққа оралу үшін басыңыз ↺</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="fc-rate-row">
+            <button class="btn btn-rose-outline" onclick="rateFlashcard(${q.id}, false)">
+              ✕ Білмеймін / Қайталау
+            </button>
+            <button class="btn btn-emerald" onclick="rateFlashcard(${q.id}, true)">
+              ✓ Білдім
+            </button>
+          </div>
+
+          <div class="quiz-card" style="padding: 14px 20px;">
+            <div class="quiz-footer" style="margin-top:0; padding-top:0; border-top:none;">
+              <button class="btn" onclick="prevItem()" ${state.index === 0 ? "disabled" : ""}>
+                ← Алдыңғы
+              </button>
+              <button class="btn btn-soft-indigo" onclick="flipFlashcard()">
+                Карточканы аудару
+              </button>
+              <button class="btn btn-primary" onclick="nextItem()">
+                ${state.index === total - 1 ? "Аяқтау ✓" : "Келесі →"}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSummary() {
+      const app = document.getElementById("app");
+      const total = state.deck.length;
+      let score = 0;
+
+      const itemsHtml = state.deck.map((q, idx) => {
+        const a = state.answers[q.id];
+        const isOk = a && a.isCorrect;
+        if (isOk) score += 1;
+
+        return `
+          <div class="review-card ${isOk ? "ok" : "err"}">
+            <div style="font-weight:700; margin-bottom:4px;">${idx + 1}. ${escapeHtml(q.q)}</div>
+            <div style="font-size:13px; font-weight:600; color:${isOk ? "var(--emerald-dark)" : "var(--rose-dark)"};">
+              Сіздің жауабыңыз: ${escapeHtml(a ? a.selected : "Жауап берілмеді")}
+            </div>
+            ${!isOk ? `<div style="font-size:13px; font-weight:700; color:var(--emerald-dark); margin-top:3px;">Дұрыс жауап: ${escapeHtml(q.answer)}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      const pct = total > 0 ? Math.round((score / total) * 100) : 0;
+      const retryFn = state.sourceType === "test"
+        ? `startTest(${state.activeTestNum}, 'quiz')`
+        : `startMistakes('quiz')`;
+
+      app.innerHTML = `
+        <div class="session-wrap">
+          <div class="summary-box">
+            <div class="score-ring ${pct >= 80 ? "good" : ""}">
+              <span>${score}/${total}</span>
+              <span>${pct}%</span>
+            </div>
+            <h2 style="font-size:21px; margin-bottom:6px;">
+              ${state.sourceType === "test" ? `${state.activeTestNum}-тест аяқталды!` : "Қатемен жұмыс аяқталды!"}
+            </h2>
+            <p style="font-size:14px; color:var(--text-secondary);">
+              Барлық қате жауаптар автоматты түрде «Қатемен жұмыс» тізіміне сақталды.
+            </p>
+
+            <div class="summary-actions">
+              <button class="btn btn-primary" onclick="goHome()">Басты бетке оралу</button>
+              <button class="btn btn-soft-indigo" onclick="${retryFn}">Қайта өту</button>
+              ${state.mistakes.size > 0 ? `
+                <button class="btn btn-rose-outline" onclick="startMistakes('quiz')">
+                  Қателерді қайталау (${state.mistakes.size})
+                </button>
+              ` : ""}
+            </div>
+
+            <div class="review-list">
+              <h3 style="font-size:15px; margin-bottom:4px;">Жауаптар талдауы:</h3>
+              ${itemsHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      updateHeader();
+      if (state.view === "home") renderHome();
+      else if (state.view === "quiz") renderQuiz();
+      else if (state.view === "flashcards") renderFlashcards();
+      else renderSummary();
+    }
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>
